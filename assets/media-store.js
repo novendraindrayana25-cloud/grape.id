@@ -11,11 +11,11 @@
         {
             id: 'cctv-01',
             name: 'CCTV 01',
-            location: 'Gerbang Utara',
+            location: 'Stasiun Tugu · Jogja',
             bg: '#2B1650',
             status: 'normal',
-            sourceType: 'demo',
-            url: '',
+            sourceType: 'youtube',
+            url: 'https://www.youtube.com/live/q71AvIzFCIk',
             fileName: '',
             fileSize: 0,
             isDefault: true,
@@ -93,7 +93,7 @@
         { id: 'INS-001', camId: 'cctv-03', time: '13 Des 2026, 09.12', camera: 'CCTV 03', location: 'Simpang Tiga', threat: 'Tinggi', status: 'Menunggu' },
         { id: 'INS-002', camId: 'cctv-07', time: '13 Des 2026, 08.40', camera: 'CCTV 07', location: 'Pasar', threat: 'Tinggi', status: 'Terverifikasi' },
         { id: 'INS-003', camId: 'cctv-06', time: '13 Des 2026, 07.55', camera: 'CCTV 06', location: 'Terminal', threat: 'Sedang', status: 'Bukan kekerasan' },
-        { id: 'INS-004', camId: 'cctv-01', time: '12 Des 2026, 21.30', camera: 'CCTV 01', location: 'Gerbang Utara', threat: 'Tinggi', status: 'Terverifikasi' },
+        { id: 'INS-004', camId: 'cctv-01', time: '12 Des 2026, 21.30', camera: 'CCTV 01', location: 'Stasiun Tugu · Jogja', threat: 'Tinggi', status: 'Terverifikasi' },
         { id: 'INS-005', camId: 'cctv-09', time: '12 Des 2026, 18.05', camera: 'CCTV 09', location: 'Parkir Timur', threat: 'Sedang', status: 'Bukan kekerasan' },
         { id: 'INS-006', camId: 'cctv-04', time: '11 Des 2026, 22.18', camera: 'CCTV 04', location: 'Taman Kota', threat: 'Tinggi', status: 'Terverifikasi' }
     ];
@@ -209,7 +209,12 @@
             if (!Array.isArray(parsed) || parsed.length === 0) {
                 return DEFAULT_CAMERAS.map(function (c) { return Object.assign({}, c); });
             }
-            return parsed;
+            return parsed.map(function (c) {
+                if (c && c.id === 'cctv-01' && c.sourceType === 'demo') {
+                    return Object.assign({}, DEFAULT_CAMERAS[0]);
+                }
+                return c;
+            });
         } catch (err) {
             return DEFAULT_CAMERAS.map(function (c) { return Object.assign({}, c); });
         }
