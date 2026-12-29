@@ -282,6 +282,60 @@
                         <span id="detail-source-info" style="font-size:13px;color:#4A3B6B">Sumber: Simulasi</span>
                         <button type="button" id="btn-replace-current" class="btn gbtn-soft" style="min-height:38px;padding:0 14px;font-size:13px">Ganti video / link kamera ini</button>
                     </div>
+                    <div class="ai-panel" id="ai-panel">
+                        <div class="ai-panel-head">
+                            <div class="ai-panel-title">
+                                <h2>Deteksi Edge AI</h2>
+                                <span id="ai-level-chip" class="chip" style="background:#F3EEFB;color:#4C2A91">Nonaktif</span>
+                            </div>
+                            <div class="ai-actions">
+                                <button type="button" id="btn-ai-toggle" class="btn gbtn-purple" style="min-height:40px;padding:0 16px;font-size:13px">Aktifkan Deteksi AI</button>
+                                <button type="button" id="btn-webcam-toggle" class="btn gbtn-primary" style="min-height:40px;padding:0 16px;font-size:13px">Coba Webcam</button>
+                            </div>
+                        </div>
+                        <div id="ai-status" class="ai-status-line">Klik "Aktifkan Deteksi AI" pada video upload (.mp4/.webm) atau gunakan "Coba Webcam" untuk melihat deteksi orang, kerangka tubuh, dan indikasi gerakan agresif.</div>
+                        <div id="ai-notice" class="ghint warn" style="display:none"></div>
+                        <div class="ai-risk-wrap">
+                            <div class="ai-risk-row">
+                                <span>Skor Indikasi Kekerasan / Agresif</span>
+                                <span id="ai-risk-text">0% · Aman</span>
+                            </div>
+                            <div class="ai-risk-track">
+                                <div id="ai-risk-bar" class="ai-risk-bar"></div>
+                            </div>
+                        </div>
+                        <div class="ai-metrics">
+                            <div class="ai-metric">
+                                <div class="ai-metric-label">Orang terdeteksi</div>
+                                <div id="ai-m-person" class="ai-metric-val">0</div>
+                            </div>
+                            <div class="ai-metric">
+                                <div class="ai-metric-label">Kontak dekat</div>
+                                <div id="ai-m-close" class="ai-metric-val">0</div>
+                            </div>
+                            <div class="ai-metric">
+                                <div class="ai-metric-label">Lonjakan gerak</div>
+                                <div id="ai-m-motion" class="ai-metric-val">0%</div>
+                            </div>
+                            <div class="ai-metric">
+                                <div class="ai-metric-label">Objek berisiko</div>
+                                <div id="ai-m-obj" class="ai-metric-val">0</div>
+                            </div>
+                        </div>
+                        <div class="ai-options">
+                            <label for="ai-sens">Sensitivitas:
+                                <input id="ai-sens" type="range" min="0.6" max="1.6" step="0.1" value="1.0" style="width:120px;accent-color:#6D3FC0">
+                                <span id="ai-sens-val">1.0x</span>
+                            </label>
+                            <label for="ai-autolog">
+                                <input id="ai-autolog" type="checkbox" checked style="width:16px;height:16px;accent-color:#6D3FC0">
+                                Catat peringatan otomatis ke Riwayat Insiden
+                            </label>
+                        </div>
+                        <div class="ghint" style="font-size:12px">
+                            <strong>Catatan:</strong> Prototipe browser ini (TensorFlow.js COCO-SSD + MoveNet Pose) mendeteksi <em>indikasi</em> gerakan agresif, jarak dekat antar orang, dan objek tertentu (pisau/gunting/tongkat) — bukan keputusan hukum/kriminal otomatis. Hasil tetap wajib diverifikasi petugas.
+                        </div>
+                    </div>
                     <h2 class="hs" style="margin:24px 0 12px;font-size:20px">Kamera sekitar</h2>
                     <div id="nearby-cams" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
                 </section>
@@ -328,6 +382,7 @@
         </main>
     </div>
     <script src="assets/media-store.js"></script>
+    <script src="assets/ai-detector.js"></script>
     <script>
         (function () {
             var gm = window.GrapeMedia;
@@ -341,6 +396,220 @@
 
             var activeVideo = null;
             var activeCam = null;
+            var aiSession = null;
+            var webcamStream = null;
+
+            var aiToggleBtn = document.getElementById('btn-ai-toggle');
+            var webcamBtn = document.getElementById('btn-webcam-toggle');
+            var aiStatusEl = document.getElementById('ai-status');
+            var aiNoticeEl = document.getElementById('ai-notice');
+            var aiLevelChip = document.getElementById('ai-level-chip');
+            var aiRiskText = document.getElementById('ai-risk-text');
+            var aiRiskBar = document.getElementById('ai-risk-bar');
+            var aiMPerson = document.getElementById('ai-m-person');
+            var aiMClose = document.getElementById('ai-m-close');
+            var aiMMotion = document.getElementById('ai-m-motion');
+            var aiMObj = document.getElementById('ai-m-obj');
+            var aiSens = document.getElementById('ai-sens');
+            var aiSensVal = document.getElementById('ai-sens-val');
+            var aiAutoLog = document.getElementById('ai-autolog');
+
+            aiSens.addEventListener('input', function () {
+                aiSensVal.textContent = parseFloat(aiSens.value).toFixed(1) + 'x';
+            });
+
+            function setAiNotice(msg) {
+                if (!msg) {
+                    aiNoticeEl.style.display = 'none';
+                    aiNoticeEl.textContent = '';
+                } else {
+                    aiNoticeEl.style.display = 'block';
+                    aiNoticeEl.textContent = msg;
+                }
+            }
+
+            function resetAiMetrics() {
+                aiRiskText.textContent = '0% · Aman';
+                aiRiskBar.style.width = '0%';
+                aiRiskBar.style.background = '#22C55E';
+                aiMPerson.textContent = '0';
+                aiMClose.textContent = '0';
+                aiMMotion.textContent = '0%';
+                aiMObj.textContent = '0';
+                aiLevelChip.textContent = 'Nonaktif';
+                aiLevelChip.style.cssText = 'background:#F3EEFB;color:#4C2A91';
+                aiStatusEl.className = 'ai-status-line';
+            }
+
+            function destroyAiSession() {
+                if (aiSession) {
+                    aiSession.destroy();
+                    aiSession = null;
+                }
+                aiToggleBtn.textContent = 'Aktifkan Deteksi AI';
+                aiToggleBtn.className = 'btn gbtn-purple';
+                aiToggleBtn.disabled = false;
+                resetAiMetrics();
+            }
+
+            function stopWebcam() {
+                if (webcamStream) {
+                    webcamStream.getTracks().forEach(function (t) { t.stop(); });
+                    webcamStream = null;
+                }
+                webcamBtn.textContent = 'Coba Webcam';
+                webcamBtn.className = 'btn gbtn-primary';
+            }
+
+            function startAiOnActiveVideo() {
+                if (!window.GrapeAI) {
+                    setAiNotice('Modul AI gagal dimuat. Pastikan folder assets/ai-detector.js tersedia.');
+                    return;
+                }
+                if (!activeVideo) {
+                    if (activeCam && activeCam.sourceType === 'youtube') {
+                        setAiNotice('Browser tidak mengizinkan AI membaca piksel langsung dari iframe YouTube Live (cross-origin). Klik "Coba Webcam" atau upload file video .mp4 untuk menjalankan Deteksi AI real-time.');
+                    } else {
+                        setAiNotice('Sumber saat ini bukan video HTML5 yang dapat dianalisis AI. Gunakan file Upload Video (.mp4/.webm) atau klik "Coba Webcam".');
+                    }
+                    return;
+                }
+                setAiNotice('');
+                destroyAiSession();
+                aiToggleBtn.disabled = true;
+                aiToggleBtn.textContent = 'Memuat AI...';
+
+                aiSession = window.GrapeAI.createSession(playerEl, activeVideo, {
+                    getSensitivity: function () { return parseFloat(aiSens.value) || 1.0; },
+                    onStatus: function (msg) {
+                        aiStatusEl.textContent = msg;
+                        aiStatusEl.className = 'ai-status-line active';
+                    },
+                    onUpdate: function (stats) {
+                        aiMPerson.textContent = String(stats.personCount);
+                        aiMClose.textContent = String(stats.closePairs);
+                        aiMMotion.textContent = stats.motionPercent + '%';
+                        aiMObj.textContent = String(stats.riskObjects.length);
+                        aiRiskBar.style.width = stats.riskScore + '%';
+
+                        if (stats.level === 'danger') {
+                            aiRiskBar.style.background = '#EF4444';
+                            aiRiskText.textContent = stats.riskScore + '% · Indikasi Kekerasan';
+                            aiLevelChip.textContent = stats.riskObjects.length > 0 ? 'Objek Berisiko' : 'Indikasi Agresif';
+                            aiLevelChip.style.cssText = 'background:#FEE2E2;color:#991B1B';
+                            aiStatusEl.className = 'ai-status-line danger';
+                            aiStatusEl.textContent = 'PERINGATAN · ' + stats.fps + ' FPS · ' + stats.personCount + ' orang' + (stats.riskObjects.length ? ' · ' + stats.riskObjects.join(', ') : '');
+                        } else if (stats.level === 'warn') {
+                            aiRiskBar.style.background = '#F59E0B';
+                            aiRiskText.textContent = stats.riskScore + '% · Waspada';
+                            aiLevelChip.textContent = 'Waspada';
+                            aiLevelChip.style.cssText = 'background:#FEF3C7;color:#92400E';
+                            aiStatusEl.className = 'ai-status-line';
+                            aiStatusEl.textContent = 'AI Aktif · ' + stats.fps + ' FPS · Memantau ' + stats.personCount + ' orang';
+                        } else {
+                            aiRiskBar.style.background = '#22C55E';
+                            aiRiskText.textContent = stats.riskScore + '% · Aman';
+                            aiLevelChip.textContent = 'Aman';
+                            aiLevelChip.style.cssText = 'background:#DCFCE7;color:#166534';
+                            aiStatusEl.className = 'ai-status-line active';
+                            aiStatusEl.textContent = 'AI Aktif · ' + stats.fps + ' FPS · Memantau ' + stats.personCount + ' orang';
+                        }
+                    },
+                    onAlert: function (ev) {
+                        var badgeEl = document.getElementById('detail-badge');
+                        badgeEl.textContent = 'Indikasi AI · Verifikasi';
+                        badgeEl.style.cssText = 'background:#FEE2E2;color:#991B1B';
+                        var reason = ev.riskObjects.length > 0
+                            ? 'Objek berisiko (' + ev.riskObjects.join(', ') + ')'
+                            : 'Indikasi gerakan agresif (' + ev.riskScore + '%)';
+                        if (aiAutoLog.checked && activeCam) {
+                            gm.recordVerification(activeCam, 'Menunggu');
+                            gm.showToast('Deteksi AI: ' + reason + ' dicatat ke Riwayat Insiden!', 'err');
+                        } else {
+                            gm.showToast('Deteksi AI: ' + reason, 'err');
+                        }
+                    },
+                    onError: function (msg) {
+                        destroyAiSession();
+                        setAiNotice(msg);
+                        aiStatusEl.textContent = 'Deteksi AI berhenti karena kendala sumber media.';
+                    }
+                });
+
+                aiSession.start().then(function () {
+                    aiToggleBtn.disabled = false;
+                    aiToggleBtn.textContent = 'Matikan Deteksi AI';
+                    aiToggleBtn.className = 'btn ai-btn-stop';
+                }).catch(function () {
+                    destroyAiSession();
+                });
+            }
+
+            aiToggleBtn.addEventListener('click', function () {
+                if (aiSession && aiSession.isRunning()) {
+                    destroyAiSession();
+                    aiStatusEl.textContent = 'Deteksi AI dimatikan.';
+                } else {
+                    startAiOnActiveVideo();
+                }
+            });
+
+            webcamBtn.addEventListener('click', function () {
+                if (webcamStream) {
+                    stopWebcam();
+                    destroyAiSession();
+                    loadCamera(activeCam ? activeCam.id : getQueryCamId());
+                    return;
+                }
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    setAiNotice('Browser ini tidak mendukung akses webcam (pastikan dibuka lewat https:// GitHub Pages atau localhost).');
+                    return;
+                }
+                setAiNotice('');
+                destroyAiSession();
+                gm.cleanupMedia(playerEl);
+                navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' }, audio: false })
+                    .then(function (stream) {
+                        webcamStream = stream;
+                        activeCam = {
+                            id: 'webcam-live',
+                            name: 'Webcam Demo',
+                            location: 'Perangkat Lokal',
+                            status: 'normal',
+                            sourceType: 'webcam'
+                        };
+                        var layer = document.createElement('div');
+                        layer.className = 'cam-media-layer contain';
+                        var vid = document.createElement('video');
+                        vid.srcObject = stream;
+                        vid.muted = true;
+                        vid.playsInline = true;
+                        vid.autoplay = true;
+                        layer.appendChild(vid);
+                        playerEl.innerHTML = '';
+                        playerEl.appendChild(layer);
+                        activeVideo = vid;
+                        ctrlBar.style.display = 'none';
+
+                        document.getElementById('detail-subtitle').textContent = 'Webcam Live · Deteksi Edge AI Real-time';
+                        document.getElementById('detail-source-info').textContent = 'Sumber: Webcam Perangkat';
+                        document.getElementById('info-cam').textContent = 'Webcam Demo';
+                        document.getElementById('info-loc').textContent = 'Perangkat Lokal';
+                        document.getElementById('info-src').textContent = 'Webcam Live';
+
+                        webcamBtn.textContent = 'Stop Webcam';
+                        webcamBtn.className = 'btn ai-btn-stop';
+
+                        vid.play().then(function () {
+                            startAiOnActiveVideo();
+                        }).catch(function () {
+                            startAiOnActiveVideo();
+                        });
+                    })
+                    .catch(function (err) {
+                        setAiNotice('Akses webcam ditolak atau tidak ditemukan: ' + (err && err.message ? err.message : 'Cek izin kamera di browser.'));
+                    });
+            });
 
             function fmt(sec) {
                 if (!isFinite(sec) || sec < 0) return '00:00';
@@ -416,6 +685,8 @@
             }
 
             function loadCamera(camId) {
+                destroyAiSession();
+                stopWebcam();
                 var cameras = gm.getCameras();
                 var cam = cameras.find(function (c) { return c.id === camId; })
                     || cameras.find(function (c) { return c.sourceType && c.sourceType !== 'demo'; })
@@ -458,6 +729,17 @@
                 ctrlBar.style.display = isHtml5Video ? 'flex' : 'none';
                 scrub.value = '0';
                 timeEl.textContent = '00:00 / 00:00';
+
+                if (cam.sourceType === 'youtube') {
+                    setAiNotice('Info: Live YouTube (iframe) tidak mengizinkan AI membaca piksel langsung karena keamanan browser. Klik "Coba Webcam" atau upload video .mp4 untuk demo Deteksi Edge AI.');
+                    aiStatusEl.textContent = 'Siap — gunakan Webcam atau Upload Video (.mp4/.webm) untuk menjalankan AI.';
+                } else if (cam.sourceType === 'upload' || cam.sourceType === 'video' || cam.sourceType === 'hls') {
+                    setAiNotice('');
+                    aiStatusEl.textContent = 'Video siap dianalisis! Klik "Aktifkan Deteksi AI" untuk mendeteksi orang, kerangka tubuh & indikasi gerakan agresif.';
+                } else {
+                    setAiNotice('Mode simulasi / non-video tidak memiliki frame kamera nyata untuk dianalisis AI. Pilih kamera video upload atau klik "Coba Webcam".');
+                    aiStatusEl.textContent = 'Menunggu sumber video atau webcam.';
+                }
 
                 gm.mountMedia(playerEl, cam, {
                     controls: true,

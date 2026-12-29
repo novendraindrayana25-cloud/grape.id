@@ -506,3 +506,147 @@
     background: #FEF3C7;
     color: #92400E;
 }
+
+/* Edge AI Detection Overlay & Panel */
+.ai-overlay-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 6;
+}
+
+.ai-panel {
+    margin-top: 16px;
+    background: #fff;
+    border: 1.5px solid #DFD2F6;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.ai-panel-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.ai-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.ai-panel-title h2 {
+    margin: 0;
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 20px;
+    color: #1F1235;
+}
+
+.ai-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.ai-risk-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ai-risk-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #4A3B6B;
+    font-weight: 700;
+}
+
+.ai-risk-track {
+    width: 100%;
+    height: 10px;
+    border-radius: 999px;
+    background: #EEE7FA;
+    overflow: hidden;
+}
+
+.ai-risk-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: #22C55E;
+    transition: width 0.2s ease, background 0.2s ease;
+}
+
+.ai-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+    gap: 10px;
+}
+
+.ai-metric {
+    background: #F8F5FD;
+    border: 1px solid #E9E0F8;
+    border-radius: 12px;
+    padding: 10px 12px;
+}
+
+.ai-metric-label {
+    font-size: 12px;
+    color: #4A3B6B;
+}
+
+.ai-metric-val {
+    font-family: 'Source Serif 4', Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1F1235;
+    margin-top: 2px;
+}
+
+.ai-options {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: #4A3B6B;
+}
+
+.ai-options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.ai-status-line {
+    font-size: 13px;
+    color: #4A3B6B;
+}
+
+.ai-status-line.active {
+    color: #166534;
+    font-weight: 700;
+}
+
+.ai-status-line.danger {
+    color: #991B1B;
+    font-weight: 700;
+}
+
+.ai-btn-stop {
+    background: #DC2626;
+    color: #fff;
+}
