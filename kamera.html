@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manajemen Kamera</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/media-ui.css">
+    <style>
+        body {
+            margin: 0
+        }
+
+        html,
+        body {
+            min-height: 100%
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .hs {
+            font-family: 'Source Serif 4', Georgia, serif
+        }
+
+        .lift {
+            transition: transform .2s ease, box-shadow .2s ease
+        }
+
+        .lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(43, 22, 80, .16)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 0 20px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 14px;
+            border: 0;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform .15s, filter .15s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.06)
+        }
+
+        .chip {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 10px;
+            color: #E6DCF8;
+            transition: background .15s, transform .15s
+        }
+
+        .nav a:hover {
+            background: #3A2268;
+            transform: translateX(4px)
+        }
+
+        .nav a.on {
+            background: #6D3FC0;
+            color: #fff
+        }
+
+        .in {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid #CFC0EE;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #1F1235;
+            background: #fff
+        }
+
+        .in:focus {
+            outline: 3px solid #A78BDA;
+            border-color: #6D3FC0
+        }
+
+        .t {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: clip;
+            background: #fff;
+            border: 1px solid #E4DAF5;
+            border-radius: 14px
+        }
+
+        .t th,
+        .t td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #EEE7FA;
+            font-size: 14px;
+            color: #1F1235;
+            vertical-align: middle
+        }
+
+        .t thead th {
+            background: #F3EEFB;
+            color: #4A3B6B;
+            font-size: 13px
+        }
+
+        .t tbody tr:last-child td,
+        .t tbody tr:last-child th {
+            border-bottom: 0
+        }
+
+        .t tbody tr:hover td,
+        .t tbody tr:hover th {
+            background: #F7F3FD
+        }
+
+        .src-text {
+            display: block;
+            max-width: 260px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #4A3B6B;
+            font-size: 13px
+        }
+
+        .row-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap
+        }
+
+        .sm-btn {
+            min-height: 34px;
+            padding: 0 12px;
+            border-radius: 8px;
+            border: 0;
+            font-size: 12px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .sm-btn:hover {
+            filter: brightness(0.95)
+        }
+    </style>
+</head>
+
+<body>
+    <div
+        style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#F8F5FD;display:flex;flex-wrap:wrap;min-height:100vh">
+        <aside
+            style="flex:0 0 260px;background:#2B1650;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+            <div>
+                <a href="index.html" class="hs"
+                    style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;padding:0 6px;margin-bottom:32px"><svg
+                        width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+                        <ellipse cx="20" cy="4" rx="5" ry="3" fill="#84CC16"></ellipse>
+                        <circle cx="12" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="14" r="6" fill="#A78BDA"></circle>
+                        <circle cx="28" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="16" cy="23" r="6" fill="#A78BDA"></circle>
+                        <circle cx="24" cy="23" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="32" r="6" fill="#4C2A91"></circle>
+                    </svg>GRAPE.ID</a>
+                <nav class="nav" style="display:flex;flex-direction:column;gap:6px">
+                    <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>Pusat Pantauan</a>
+                    <a href="detail.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"></path>
+                            <path d="M10 20a2 2 0 0 0 4 0"></path>
+                        </svg>Peringatan</a>
+                    <a href="riwayat.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>Riwayat Insiden</a>
+                    <a href="kamera.html" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="6" width="13" height="12" rx="2"></rect>
+                            <path d="M16 10l5-3v10l-5-3"></path>
+                        </svg>Kamera</a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                        </svg>Pengaturan</a>
+                </nav>
+            </div>
+            <div style="background:#3A2268;border-radius:14px;padding:16px">
+                <strong style="font-size:14px">Tentang GRAPE.ID</strong>
+                <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#E6DCF8">Sistem pengawasan pintar berbasis
+                    AI dan edge computing. Mendeteksi indikasi kekerasan dari CCTV, lalu mengirim notifikasi dan
+                    cuplikan kejadian ke petugas untuk diverifikasi.</p>
+            </div>
+        </aside>
+        <main style="flex:1 1 640px;padding:32px;min-width:0">
+            <div
+                style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+                <div>
+                    <h1 class="hs" style="margin:0;font-size:32px">Manajemen Kamera</h1>
+                    <p style="margin:4px 0 0;color:#4A3B6B">Upload video rekaman lokal atau kelola link CCTV yang terhubung ke Pusat Pantauan</p>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                    <button type="button" id="btn-upload-video" class="btn gbtn-primary">+ Upload Video</button>
+                    <button type="button" id="btn-add-link" class="btn gbtn-purple">+ Tambah Link CCTV</button>
+                    <button type="button" id="btn-reset-demo" class="btn gbtn-soft">Reset Demo</button>
+                </div>
+            </div>
+
+            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+                <div class="lift"
+                    style="flex:1 1 260px;background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:18px">
+                    <strong style="font-size:15px;color:#1F1235">Format Video Upload</strong>
+                    <p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#4A3B6B">Mendukung MP4 (H.264), WebM, MOV, dan OGG. File disimpan secara lokal di IndexedDB browser agar tetap bisa diputar antar halaman &amp; setelah refresh.</p>
+                </div>
+                <div class="lift"
+                    style="flex:1 1 260px;background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:18px">
+                    <strong style="font-size:15px;color:#1F1235">Format Link CCTV</strong>
+                    <p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#4A3B6B">Mendukung stream <strong>HLS (.m3u8)</strong>, <strong>MP4/WebM langsung</strong>, <strong>YouTube Live</strong>, <strong>MJPEG/Snapshot</strong>, dan <strong>Iframe web</strong>. Untuk <strong>RTSP</strong>, gunakan proxy MediaMTX/go2rtc ke HLS.</p>
+                </div>
+            </div>
+
+            <div style="overflow-x:auto">
+                <table class="t" style="min-width:820px">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width:18%">Kamera</th>
+                            <th scope="col" style="width:15%">Lokasi</th>
+                            <th scope="col" style="width:16%">Jenis Sumber</th>
+                            <th scope="col" style="width:24%">File / Link</th>
+                            <th scope="col" style="width:11%">Status</th>
+                            <th scope="col" style="width:16%">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cam-table-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <script src="assets/media-store.js"></script>
+    <script>
+        (function () {
+            var gm = window.GrapeMedia;
+            var tbody = document.getElementById('cam-table-body');
+
+            function renderTable() {
+                var cameras = gm.getCameras();
+                tbody.innerHTML = '';
+
+                cameras.forEach(function (cam) {
+                    var meta = gm.getSourceMeta(cam.sourceType);
+                    var srcLabel = cam.sourceType === 'upload'
+                        ? (cam.fileName || 'File lokal') + (cam.fileSize ? ' (' + gm.formatBytes(cam.fileSize) + ')' : '')
+                        : (cam.url || 'Simulasi bawaan');
+                    var statusChip = cam.status === 'alert'
+                        ? '<span class="chip" style="background:#FEE2E2;color:#991B1B">Perlu perhatian</span>'
+                        : '<span class="chip" style="background:#DCFCE7;color:#166534">Normal</span>';
+
+                    var tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<th scope="row" style="font-weight:700">' + gm.escapeHtml(cam.name) + '</th>' +
+                        '<td>' + gm.escapeHtml(cam.location) + '</td>' +
+                        '<td><span class="gchip-type ' + gm.escapeHtml(meta.cls) + '">' + gm.escapeHtml(meta.label) + '</span></td>' +
+                        '<td><span class="src-text" title="' + gm.escapeHtml(srcLabel) + '">' + gm.escapeHtml(srcLabel) + '</span></td>' +
+                        '<td>' + statusChip + '</td>' +
+                        '<td><div class="row-actions">' +
+                            '<button type="button" class="sm-btn gbtn-purple" data-act="play">Putar</button>' +
+                            '<a class="sm-btn gbtn-soft" href="detail.html?cam=' + encodeURIComponent(cam.id) + '">Verifikasi</a>' +
+                            '<button type="button" class="sm-btn gbtn-soft" data-act="edit">Edit</button>' +
+                            (cam.isDefault ? '' : '<button type="button" class="sm-btn gbtn-danger" data-act="del">Hapus</button>') +
+                        '</div></td>';
+
+                    tr.querySelector('[data-act="play"]').addEventListener('click', function () {
+                        gm.openPreviewModal(cam, {
+                            onEdit: function (c) {
+                                gm.openCameraModal({ camera: c, onSaved: renderTable });
+                            },
+                            onDelete: cam.isDefault ? null : function (c) { handleDelete(c); }
+                        });
+                    });
+                    tr.querySelector('[data-act="edit"]').addEventListener('click', function () {
+                        gm.openCameraModal({ camera: cam, onSaved: renderTable });
+                    });
+                    var delBtn = tr.querySelector('[data-act="del"]');
+                    if (delBtn) {
+                        delBtn.addEventListener('click', function () { handleDelete(cam); });
+                    }
+                    tbody.appendChild(tr);
+                });
+            }
+
+            function handleDelete(cam) {
+                if (!window.confirm('Hapus kamera "' + cam.name + '"?')) return;
+                gm.removeCamera(cam.id).then(function () {
+                    gm.showToast('Kamera "' + cam.name + '" dihapus.', '');
+                    renderTable();
+                });
+            }
+
+            document.getElementById('btn-upload-video').addEventListener('click', function () {
+                gm.openCameraModal({ tab: 'upload', onSaved: renderTable });
+            });
+            document.getElementById('btn-add-link').addEventListener('click', function () {
+                gm.openCameraModal({ tab: 'link', onSaved: renderTable });
+            });
+            document.getElementById('btn-reset-demo').addEventListener('click', function () {
+                if (!window.confirm('Kembalikan daftar kamera ke simulasi awal? Semua video upload & link CCTV tambahan akan dihapus.')) return;
+                gm.resetDemoCameras().then(function () {
+                    gm.showToast('Daftar kamera dikembalikan ke simulasi awal.', 'ok');
+                    renderTable();
+                });
+            });
+
+            renderTable();
+        })();
+    </script>
+</body>
+
+</html>

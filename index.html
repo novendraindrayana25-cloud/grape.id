@@ -1,0 +1,700 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GRAPE.ID</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            margin: 0
+        }
+
+        html,
+        body {
+            min-height: 100%
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .hs {
+            font-family: 'Source Serif 4', Georgia, serif
+        }
+
+        .wrap {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 28px
+        }
+
+        .eb {
+            font-weight: 700;
+            font-size: 13px;
+            letter-spacing: .12em;
+            color: #6D3FC0;
+            margin: 0 0 14px
+        }
+
+        .h2 {
+            font-family: 'Source Serif 4', Georgia, serif;
+            font-size: clamp(32px, 4.2vw, 50px);
+            line-height: 1.12;
+            margin: 0;
+            color: #1F1235
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 50px;
+            padding: 0 28px;
+            border-radius: 14px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: transform .15s, filter .15s, background .15s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1)
+        }
+
+        .lift {
+            transition: transform .25s, box-shadow .25s
+        }
+
+        .lift:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px rgba(43, 22, 80, .2)
+        }
+
+        .chip {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px
+        }
+
+        .nv a {
+            transition: color .15s
+        }
+
+        .nv a:hover {
+            color: #F59E0B
+        }
+
+        .pr {
+            display: flex;
+            gap: 28px;
+            padding: 30px 0;
+            border-bottom: 1px solid #E4DAF5;
+            transition: transform .25s
+        }
+
+        .pr:hover {
+            transform: translateX(10px)
+        }
+
+        .pn {
+            font-size: 44px;
+            font-weight: 700;
+            color: #C9B6F0;
+            line-height: 1;
+            flex: 0 0 72px;
+            transition: color .25s
+        }
+
+        .pr:hover .pn {
+            color: #6D3FC0
+        }
+
+        .nd .ni {
+            transition: transform .25s
+        }
+
+        .nd:hover .ni {
+            transform: scale(1.1)
+        }
+
+        .bn {
+            flex: 1 1 220px;
+            border-top: 3px solid #6D3FC0;
+            padding-top: 20px;
+            transition: border-color .2s, transform .25s
+        }
+
+        .bn:hover {
+            border-color: #F59E0B;
+            transform: translateY(-6px)
+        }
+
+        .hero-ui {
+            transition: transform .4s
+        }
+
+        .hero-ui:hover {
+            transform: rotate(-1.5deg) scale(1.02)
+        }
+
+        @media (prefers-reduced-motion:no-preference) {
+            @keyframes in {
+                from {
+                    opacity: 0;
+                    transform: translateY(18px)
+                }
+            }
+
+            @keyframes blink {
+                50% {
+                    opacity: .25
+                }
+            }
+
+            @keyframes walk {
+                50% {
+                    transform: translateX(12px)
+                }
+            }
+
+            @keyframes bob {
+                50% {
+                    transform: translateY(-8px)
+                }
+            }
+
+            @keyframes box {
+                50% {
+                    box-shadow: 0 0 0 4px rgba(239, 68, 68, .35);
+                    border-color: #FCA5A5
+                }
+            }
+
+            @keyframes glow {
+                0% {
+                    box-shadow: 0 0 0 0 rgba(245, 158, 11, .5)
+                }
+
+                100% {
+                    box-shadow: 0 0 0 18px rgba(245, 158, 11, 0)
+                }
+            }
+
+            h1,
+            .hero-ui {
+                animation: in .9s backwards
+            }
+
+            .hero-ui>div:last-child>div>div:nth-child(2),
+            .hero-ui>div:last-child>div>div:nth-child(3) {
+                animation: walk 4s ease-in-out infinite
+            }
+
+            .hero-ui>div:last-child>div>div:nth-child(4),
+            .hero-ui>div:last-child>div>div:nth-child(5) {
+                animation: walk 5.5s ease-in-out infinite reverse
+            }
+
+            .hero-ui>div:last-child>div>div:nth-child(6),
+            .hero-ui>div:last-child>div>div:nth-child(7) {
+                animation: walk 7s ease-in-out infinite
+            }
+
+            .hero-ui>div:last-child>div:nth-child(2)>div:nth-child(8) {
+                animation: box 1s infinite
+            }
+
+            .hero-ui span i,
+            .live {
+                animation: blink 1.4s infinite
+            }
+
+            .hero-ui+.lift {
+                animation: bob 3.6s ease-in-out infinite
+            }
+
+            .nd:nth-child(2) .ni {
+                animation: glow 2s infinite
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#fff">
+        <section style="background:#1F1235;color:#fff;padding-bottom:96px">
+            <header class="wrap"
+                style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;min-height:88px">
+                <a href="#" class="hs"
+                    style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:26px"><svg width="36"
+                        height="36" viewBox="0 0 40 40" aria-hidden="true">
+                        <ellipse cx="20" cy="4" rx="5" ry="3" fill="#84CC16"></ellipse>
+                        <circle cx="12" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="14" r="6" fill="#A78BDA"></circle>
+                        <circle cx="28" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="16" cy="23" r="6" fill="#A78BDA"></circle>
+                        <circle cx="24" cy="23" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="32" r="6" fill="#4C2A91"></circle>
+                    </svg>GRAPE.ID</a>
+                <nav class="nv" style="display:flex;gap:32px;flex-wrap:wrap;font-size:16px;color:#D9CCF2"><a
+                        href="#masalah">Masalah</a><a href="#cara-kerja">Cara Kerja</a><a href="#fitur">Fitur</a><a
+                        href="#manfaat">Manfaat</a></nav>
+                <div style="display:flex;gap:12px"><a href="login.html" class="btn"
+                        style="min-height:44px;border:1.5px solid #6D3FC0;color:#fff">Masuk</a><a href="login.html"
+                        class="btn" style="min-height:44px;background:#F59E0B;color:#1F1235">Ajukan Pilot Project</a>
+                </div>
+            </header>
+            <div class="wrap" style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;padding-top:56px">
+                <div style="flex:1 1 460px;min-width:0">
+                    <span
+                        style="display:inline-flex;align-items:center;gap:8px;border:1px solid #4C2A91;border-radius:999px;padding:6px 16px;font-size:13px;font-weight:700;color:#D9CCF2;margin-bottom:24px"><i
+                            class="live"
+                            style="width:8px;height:8px;border-radius:50%;background:#84CC16;display:block"></i>AI +
+                        Edge Computing untuk CCTV</span>
+                    <h1 class="hs" style="margin:0 0 22px;font-size:clamp(40px,6vw,66px);line-height:1.06">CCTV yang tak
+                        lagi <span style="color:#A78BDA">sekadar merekam.</span></h1>
+                    <p style="margin:0 0 34px;font-size:19px;line-height:1.65;color:#D9CCF2;max-width:520px">GRAPE.ID
+                        mengenali pola gerakan yang mengindikasikan kekerasan langsung di perangkat, mengirim notifikasi
+                        beserta cuplikan kejadian, dan membantu petugas memverifikasi sebelum menentukan respons.</p>
+                    <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px"><a href="#cara-kerja"
+                            class="btn" style="background:#F59E0B;color:#1F1235">Lihat cara kerja</a><a href="#fitur"
+                            class="btn" style="border:1.5px solid #6D3FC0;color:#fff">Jelajahi fitur</a></div>
+                    <div style="display:flex;gap:28px;flex-wrap:wrap;font-size:14px;color:#C9B6F0"><span>Add-on untuk
+                            CCTV yang sudah ada</span><span>Deteksi langsung di perangkat</span><span>Diverifikasi
+                            petugas</span></div>
+                </div>
+                <div style="flex:1 1 440px;min-width:0;position:relative;padding:0 0 40px">
+                    <div class="hero-ui"
+                        style="background:#2B1650;border:1px solid #4C2A91;border-radius:22px;padding:14px;box-shadow:0 30px 60px rgba(0,0,0,.35)">
+                        <div style="display:flex;gap:6px;margin-bottom:12px"><i
+                                style="width:10px;height:10px;border-radius:50%;background:#4C2A91;display:block"></i><i
+                                style="width:10px;height:10px;border-radius:50%;background:#4C2A91;display:block"></i><i
+                                style="width:10px;height:10px;border-radius:50%;background:#4C2A91;display:block"></i>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                            <div
+                                style="position:relative;height:118px;border-radius:12px;background:#33205C;overflow:hidden">
+                                <div
+                                    style="position:absolute;left:0;right:0;bottom:0;height:28%;background:rgba(0,0,0,.22)">
+                                </div>
+                                <div
+                                    style="position:absolute;left:26%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(26% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:50%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(50% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:70%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#8B7BB0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(70% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#8B7BB0">
+                                </div><span
+                                    style="position:absolute;left:8px;top:7px;display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;font-weight:700"><i
+                                        style="width:6px;height:6px;border-radius:50%;background:#EF4444;display:block"></i>CCTV
+                                    01</span>
+                            </div>
+                            <div
+                                style="position:relative;height:118px;border-radius:12px;background:#3A2668;overflow:hidden">
+                                <div
+                                    style="position:absolute;left:0;right:0;bottom:0;height:28%;background:rgba(0,0,0,.22)">
+                                </div>
+                                <div
+                                    style="position:absolute;left:26%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(26% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:50%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(50% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:70%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#8B7BB0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(70% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#8B7BB0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:20%;top:14%;width:40%;height:68%;border:2px solid #EF4444;border-radius:5px">
+                                </div><span
+                                    style="position:absolute;left:8px;top:7px;display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;font-weight:700"><i
+                                        style="width:6px;height:6px;border-radius:50%;background:#EF4444;display:block"></i>CCTV
+                                    03</span>
+                            </div>
+                            <div
+                                style="position:relative;height:118px;border-radius:12px;background:#2F1D55;overflow:hidden">
+                                <div
+                                    style="position:absolute;left:0;right:0;bottom:0;height:28%;background:rgba(0,0,0,.22)">
+                                </div>
+                                <div
+                                    style="position:absolute;left:26%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(26% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:50%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(50% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:70%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#8B7BB0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(70% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#8B7BB0">
+                                </div><span
+                                    style="position:absolute;left:8px;top:7px;display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;font-weight:700"><i
+                                        style="width:6px;height:6px;border-radius:50%;background:#EF4444;display:block"></i>CCTV
+                                    06</span>
+                            </div>
+                            <div
+                                style="position:relative;height:118px;border-radius:12px;background:#33205C;overflow:hidden">
+                                <div
+                                    style="position:absolute;left:0;right:0;bottom:0;height:28%;background:rgba(0,0,0,.22)">
+                                </div>
+                                <div
+                                    style="position:absolute;left:26%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(26% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#7A6AA0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:50%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(50% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#6B5A8F">
+                                </div>
+                                <div
+                                    style="position:absolute;left:70%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#8B7BB0">
+                                </div>
+                                <div
+                                    style="position:absolute;left:calc(70% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#8B7BB0">
+                                </div><span
+                                    style="position:absolute;left:8px;top:7px;display:flex;align-items:center;gap:5px;color:#fff;font-size:10px;font-weight:700"><i
+                                        style="width:6px;height:6px;border-radius:50%;background:#EF4444;display:block"></i>CCTV
+                                    09</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lift"
+                        style="position:absolute;left:-18px;bottom:0;background:#fff;color:#1F1235;border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 18px 40px rgba(0,0,0,.35);max-width:300px">
+                        <span
+                            style="flex:0 0 40px;height:40px;border-radius:12px;background:#FEE2E2;color:#991B1B;font-weight:700;display:flex;align-items:center;justify-content:center">!</span>
+                        <div><strong style="font-size:15px">Peringatan baru · CCTV 03</strong>
+                            <div style="font-size:13px;color:#4A3B6B">Indikasi kekerasan · menunggu verifikasi</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="masalah" style="padding:112px 0 80px">
+            <div class="wrap" style="display:flex;flex-wrap:wrap;gap:64px">
+                <div style="flex:1 1 340px;min-width:0">
+                    <p class="eb">LATAR BELAKANG</p>
+                    <h2 class="h2">Banyak kamera, terbatasnya mata yang memantau.</h2>
+                </div>
+                <div style="flex:1.3 1 440px;min-width:0;border-top:1px solid #E4DAF5">
+                    <div class="pr"><span class="pn hs">01</span>
+                        <div>
+                            <h3 class="hs" style="margin:0 0 6px;font-size:24px">Titik pengawasan sangat banyak</h3>
+                            <p style="margin:0;font-size:16px;line-height:1.65;color:#4A3B6B;max-width:460px">Ruang
+                                publik memiliki banyak kamera CCTV yang harus dipantau.</p>
+                        </div>
+                    </div>
+                    <div class="pr"><span class="pn hs">02</span>
+                        <div>
+                            <h3 class="hs" style="margin:0 0 6px;font-size:24px">Pemantauan manual terbatas</h3>
+                            <p style="margin:0;font-size:16px;line-height:1.65;color:#4A3B6B;max-width:460px">Operator
+                                tidak mungkin memperhatikan semua kamera secara bersamaan.</p>
+                        </div>
+                    </div>
+                    <div class="pr"><span class="pn hs">03</span>
+                        <div>
+                            <h3 class="hs" style="margin:0 0 6px;font-size:24px">Butuh respons cepat</h3>
+                            <p style="margin:0;font-size:16px;line-height:1.65;color:#4A3B6B;max-width:460px">Tindak
+                                kekerasan jalanan menuntut peringatan dan tindakan secepat mungkin.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cara-kerja" style="background:#2B1650;color:#fff;padding:104px 0">
+            <div class="wrap">
+                <div style="text-align:center;max-width:680px;margin:0 auto 64px">
+                    <p class="eb" style="color:#A78BDA">CARA KERJA</p>
+                    <h2 class="h2" style="color:#fff">Dari kamera biasa menjadi sistem deteksi dini.</h2>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:32px;position:relative">
+                    <div class="nd" style="flex:1 1 220px;text-align:center;padding:0 12px">
+                        <div class="ni"
+                            style="margin:0 auto 20px;width:84px;height:84px;border-radius:50%;border:2px solid #6D3FC0;background:#2B1650;display:flex;align-items:center;justify-content:center">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9B6F0"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="6" width="13" height="12" rx="2"></rect>
+                                <path d="M16 10l5-3v10l-5-3"></path>
+                            </svg></div>
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px;color:#fff">CCTV</h3>
+                        <p style="margin:0 auto;font-size:15px;line-height:1.6;color:#D9CCF2;max-width:260px">Kamera
+                            yang sudah terpasang di area publik.</p>
+                    </div>
+                    <div class="nd" style="flex:1 1 220px;text-align:center;padding:0 12px">
+                        <div class="ni"
+                            style="margin:0 auto 20px;width:84px;height:84px;border-radius:50%;border:2px solid #F59E0B;background:#3A2268;display:flex;align-items:center;justify-content:center">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#F59E0B"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="6" y="6" width="12" height="12" rx="2"></rect>
+                                <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"></path>
+                            </svg></div>
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px;color:#fff">Edge AI</h3>
+                        <p style="margin:0 auto;font-size:15px;line-height:1.6;color:#D9CCF2;max-width:260px">Memetakan
+                            gestur dan pola gerak tubuh secara real-time, langsung pada perangkat.</p>
+                    </div>
+                    <div class="nd" style="flex:1 1 220px;text-align:center;padding:0 12px">
+                        <div class="ni"
+                            style="margin:0 auto 20px;width:84px;height:84px;border-radius:50%;border:2px solid #6D3FC0;background:#2B1650;display:flex;align-items:center;justify-content:center">
+                            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#C9B6F0"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"></path>
+                                <path d="M9 12l2 2 4-4"></path>
+                            </svg></div>
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px;color:#fff">Petugas</h3>
+                        <p style="margin:0 auto;font-size:15px;line-height:1.6;color:#D9CCF2;max-width:260px">Menerima
+                            notifikasi dan cuplikan, memverifikasi, lalu merespons.</p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:56px"><span
+                        class="chip" style="background:#3A2268;color:#E6DCF8;font-size:14px;padding:8px 18px">Modul
+                        add-on</span><span class="chip"
+                        style="background:#3A2268;color:#E6DCF8;font-size:14px;padding:8px 18px">Tanpa perombakan
+                        infrastruktur</span><span class="chip"
+                        style="background:#3A2268;color:#E6DCF8;font-size:14px;padding:8px 18px">AI khusus gestur</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="fitur" style="padding:112px 0 16px">
+            <div class="wrap">
+                <div style="max-width:620px;margin-bottom:80px">
+                    <p class="eb">FITUR UTAMA</p>
+                    <h2 class="h2">Tiga hal yang membuat respons lebih cepat dan akurat.</h2>
+                </div>
+                <div
+                    style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-bottom:96px;flex-direction:row">
+                    <div style="flex:1 1 360px;min-width:0"><span class="hs"
+                            style="font-size:56px;font-weight:700;color:#C9B6F0;line-height:1">01</span>
+                        <h3 class="hs" style="margin:6px 0 14px;font-size:34px;line-height:1.2">Pemetaan pola gerakan
+                            pintar</h3>
+                        <p style="margin:0;font-size:17px;line-height:1.7;color:#4A3B6B;max-width:460px">AI membaca
+                            posisi tangan dan pola gerak tubuh. Jika cocok dengan dataset aksi kekerasan fisik, tingkat
+                            ancaman terdeteksi seketika.</p>
+                    </div>
+                    <div class="vp" style="flex:1 1 400px;min-width:0">
+                        <div class="lift" style="border-radius:28px;overflow:hidden"><svg viewBox="0 0 360 250"
+                                style="width:100%;height:auto;display:block" role="img"
+                                aria-label="Pemetaan titik tubuh dua orang oleh AI">
+                                <rect width="360" height="250" rx="18" fill="#2B1650"></rect>
+                                <g stroke="#A78BDA" stroke-width="3" stroke-linecap="round">
+                                    <path d="M110 78v66M110 94l40 16 34-16M110 144l-22 56M110 144l26 56"></path>
+                                    <path d="M250 78v66M250 94l-34-6-30-26M250 144l-24 56M250 144l24 56"></path>
+                                </g>
+                                <g fill="#fff">
+                                    <circle cx="110" cy="62" r="15"></circle>
+                                    <circle cx="250" cy="62" r="15"></circle>
+                                </g>
+                                <g fill="#F59E0B">
+                                    <circle cx="150" cy="110" r="5"></circle>
+                                    <circle cx="184" cy="94" r="5"></circle>
+                                    <circle cx="216" cy="88" r="5"></circle>
+                                    <circle cx="186" cy="62" r="5"></circle>
+                                    <circle cx="110" cy="144" r="5"></circle>
+                                    <circle cx="250" cy="144" r="5"></circle>
+                                </g>
+                                <rect x="62" y="34" width="236" height="188" rx="8" fill="none" stroke="#EF4444"
+                                    stroke-width="2.5" stroke-dasharray="7 5"></rect>
+                                <rect x="62" y="12" width="132" height="22" rx="6" fill="#DC2626"></rect><text x="72"
+                                    y="27" fill="#fff" font-size="12" font-weight="700"
+                                    font-family="Lato,Arial,sans-serif">Ancaman terdeteksi</text>
+                            </svg></div>
+                    </div>
+                </div>
+                <div
+                    style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-bottom:96px;flex-direction:row-reverse">
+                    <div style="flex:1 1 360px;min-width:0"><span class="hs"
+                            style="font-size:56px;font-weight:700;color:#C9B6F0;line-height:1">02</span>
+                        <h3 class="hs" style="margin:6px 0 14px;font-size:34px;line-height:1.2">Notifikasi &amp;
+                            pratinjau instan</h3>
+                        <p style="margin:0;font-size:17px;line-height:1.7;color:#4A3B6B;max-width:460px">Command center
+                            menerima peringatan beserta cuplikan rekaman pendek dalam hitungan detik.</p>
+                    </div>
+                    <div class="vp" style="flex:1 1 400px;min-width:0">
+                        <div
+                            style="background:#F3EEFB;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px">
+                            <div class="lift"
+                                style="background:#fff;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 10px 28px rgba(43,22,80,.12)">
+                                <div
+                                    style="position:relative;flex:0 0 96px;height:72px;border-radius:10px;background:#33205C;overflow:hidden">
+                                    <div
+                                        style="position:absolute;left:24%;top:16%;width:44%;height:66%;border:2px solid #EF4444;border-radius:4px">
+                                    </div>
+                                </div>
+                                <div><span class="chip" style="background:#FEE2E2;color:#991B1B">Baru · beberapa detik
+                                        lalu</span>
+                                    <div style="font-weight:700;margin-top:6px">Indikasi kekerasan · CCTV 03</div>
+                                    <div style="font-size:14px;color:#4A3B6B">Cuplikan 10 detik siap diputar</div>
+                                </div>
+                            </div>
+                            <div
+                                style="background:#fff;border-radius:18px;padding:16px;opacity:.65;display:flex;gap:14px;align-items:center">
+                                <div style="flex:0 0 96px;height:56px;border-radius:10px;background:#E4DAF5"></div>
+                                <div>
+                                    <div style="font-weight:700">Pola gerakan agresif · CCTV 07</div>
+                                    <div style="font-size:14px;color:#4A3B6B">12 menit lalu</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    style="display:flex;flex-wrap:wrap;gap:56px;align-items:center;margin-bottom:96px;flex-direction:row">
+                    <div style="flex:1 1 360px;min-width:0"><span class="hs"
+                            style="font-size:56px;font-weight:700;color:#C9B6F0;line-height:1">03</span>
+                        <h3 class="hs" style="margin:6px 0 14px;font-size:34px;line-height:1.2">Validasi bebas laporan
+                            palsu</h3>
+                        <p style="margin:0;font-size:17px;line-height:1.7;color:#4A3B6B;max-width:460px">Pemutaran
+                            cuplikan video langsung membantu petugas memverifikasi kondisi dan menghindari prank call.
+                        </p>
+                    </div>
+                    <div class="vp" style="flex:1 1 400px;min-width:0">
+                        <div style="background:#F3EEFB;border-radius:28px;padding:32px">
+                            <div class="lift"
+                                style="background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 28px rgba(43,22,80,.12)">
+                                <div
+                                    style="position:relative;height:150px;border-radius:12px;background:#33205C;overflow:hidden;margin-bottom:14px">
+                                    <div
+                                        style="position:absolute;left:0;right:0;bottom:0;height:28%;background:rgba(0,0,0,.22)">
+                                    </div>
+                                    <div
+                                        style="position:absolute;left:30%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#7A6AA0">
+                                    </div>
+                                    <div
+                                        style="position:absolute;left:calc(30% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#7A6AA0">
+                                    </div>
+                                    <div
+                                        style="position:absolute;left:48%;bottom:22%;width:18px;height:46px;border-radius:9px 9px 3px 3px;background:#6B5A8F">
+                                    </div>
+                                    <div
+                                        style="position:absolute;left:calc(48% + 2px);bottom:calc(22% + 48px);width:14px;height:14px;border-radius:50%;background:#6B5A8F">
+                                    </div>
+                                    <div
+                                        style="position:absolute;left:22%;top:16%;width:36%;height:62%;border:2px solid #EF4444;border-radius:5px">
+                                    </div><span
+                                        style="position:absolute;right:12px;bottom:10px;color:#fff;font-size:12px;font-weight:700">Rekaman
+                                        00:06 / 00:10</span>
+                                </div>
+                                <div
+                                    style="display:flex;flex-direction:column;gap:6px;font-size:15px;margin-bottom:14px">
+                                    <span>✓ Terlihat kontak fisik agresif</span><span>✓ Bukan latihan atau adegan</span>
+                                </div>
+                                <div style="display:flex;gap:10px;flex-wrap:wrap"><a href="#" class="btn"
+                                        style="background:#F59E0B;color:#1F1235;flex:1">Kirim petugas</a><a href="#"
+                                        class="btn" style="background:#F3EEFB;color:#4C2A91;flex:1">Bukan kekerasan</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="manfaat" style="background:#F3EEFB;padding:96px 0">
+            <div class="wrap">
+                <div style="max-width:620px;margin-bottom:56px">
+                    <p class="eb">MANFAAT</p>
+                    <h2 class="h2">Siapa yang terbantu oleh GRAPE.ID?</h2>
+                </div>
+                <div style="display:flex;flex-wrap:wrap;gap:32px">
+                    <div class="bn">
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px">Masyarakat</h3>
+                        <p style="margin:0;font-size:16px;line-height:1.6;color:#4A3B6B">Mendapat rasa aman di ruang
+                            publik.</p>
+                    </div>
+                    <div class="bn">
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px">Aparat keamanan</h3>
+                        <p style="margin:0;font-size:16px;line-height:1.6;color:#4A3B6B">Respons lebih cepat dan
+                            terarah.</p>
+                    </div>
+                    <div class="bn">
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px">Operator command center</h3>
+                        <p style="margin:0;font-size:16px;line-height:1.6;color:#4A3B6B">Terbantu memantau banyak
+                            kamera.</p>
+                    </div>
+                    <div class="bn">
+                        <h3 class="hs" style="margin:0 0 8px;font-size:24px">Pengelola kawasan</h3>
+                        <p style="margin:0;font-size:16px;line-height:1.6;color:#4A3B6B">Pengawasan area lebih efektif.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="kontak" style="padding:96px 0">
+            <div class="wrap">
+                <div style="background:#2B1650;color:#fff;border-radius:32px;padding:72px 40px;text-align:center">
+                    <h2 class="h2" style="color:#fff;max-width:720px;margin:0 auto 18px">Siap mengubah CCTV menjadi
+                        sistem deteksi dini?</h2>
+                    <p style="margin:0 auto 32px;font-size:18px;line-height:1.6;color:#D9CCF2;max-width:560px">Mulai
+                        dengan pilot project di satu kawasan dan rancang sistem bersama aparat, operator, dan penyedia
+                        CCTV.</p>
+                    <div style="display:flex;gap:14px;justify-content:center;flex-wrap:wrap"><a href="login.html"
+                            class="btn" style="background:#F59E0B;color:#1F1235">Ajukan Pilot Project</a><a
+                            href="dashboard.html" class="btn" style="border:1.5px solid #6D3FC0;color:#fff">Masuk ke
+                            dashboard</a></div>
+                </div>
+            </div>
+        </section>
+
+        <footer style="background:#1F1235;color:#D9CCF2;padding:48px 0">
+            <div class="wrap"
+                style="display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap;font-size:14px;line-height:1.8">
+                <div><a href="#" class="hs"
+                        style="display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:22px;margin-bottom:6px"><svg
+                            width="30" height="30" viewBox="0 0 40 40" aria-hidden="true">
+                            <ellipse cx="20" cy="4" rx="5" ry="3" fill="#84CC16"></ellipse>
+                            <circle cx="12" cy="14" r="6" fill="#6D3FC0"></circle>
+                            <circle cx="20" cy="14" r="6" fill="#A78BDA"></circle>
+                            <circle cx="28" cy="14" r="6" fill="#6D3FC0"></circle>
+                            <circle cx="16" cy="23" r="6" fill="#A78BDA"></circle>
+                            <circle cx="24" cy="23" r="6" fill="#6D3FC0"></circle>
+                            <circle cx="20" cy="32" r="6" fill="#4C2A91"></circle>
+                        </svg>GRAPE.ID</a>Kelompok 19 Juta Lapangan Pekerjaan Dari Kami</div>
+                <div>Muhamad Zaidan Zulfa – 255610012<br>Novendra Indrayana – 255610032<br>Reza Nova Praditya –
+                    255610021</div>
+                <div>Alfian Candra Az Zuhkhruf – 255610017<br>Muhammad Adnan Setya N – 255610034</div>
+            </div>
+        </footer>
+    </div>
+</body>
+
+</html>

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Verifikasi Peringatan</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/media-ui.css">
+    <style>
+        body {
+            margin: 0
+        }
+
+        html,
+        body {
+            min-height: 100%
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .hs {
+            font-family: 'Source Serif 4', Georgia, serif
+        }
+
+        .lift {
+            transition: transform .2s ease, box-shadow .2s ease
+        }
+
+        .lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(43, 22, 80, .16)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            border: 0;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform .15s, filter .15s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1)
+        }
+
+        .chip {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 10px;
+            color: #E6DCF8;
+            transition: background .15s, transform .15s
+        }
+
+        .nav a:hover {
+            background: #3A2268;
+            transform: translateX(4px)
+        }
+
+        .nav a.on {
+            background: #6D3FC0;
+            color: #fff
+        }
+
+        .cam {
+            position: relative;
+            height: 170px;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .cam:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 28px rgba(31, 18, 53, .35);
+            z-index: 2
+        }
+
+        .cam .ctl {
+            opacity: 0;
+            transition: opacity .2s
+        }
+
+        .cam:hover .ctl {
+            opacity: 1
+        }
+
+        .in {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid #CFC0EE;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #1F1235;
+            background: #fff
+        }
+
+        .in:focus {
+            outline: 3px solid #A78BDA;
+            border-color: #6D3FC0
+        }
+
+        .t {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: clip;
+            background: #fff;
+            border: 1px solid #E4DAF5;
+            border-radius: 14px
+        }
+
+        .t th,
+        .t td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #EEE7FA;
+            font-size: 14px;
+            color: #1F1235
+        }
+
+        .t thead th {
+            background: #F3EEFB;
+            color: #4A3B6B;
+            font-size: 13px
+        }
+
+        .t tbody tr:last-child td,
+        .t tbody tr:last-child th {
+            border-bottom: 0
+        }
+
+        .t tbody tr:hover td,
+        .t tbody tr:hover th {
+            background: #F7F3FD
+        }
+
+        .pill {
+            border: 1.5px solid #CFC0EE;
+            background: #fff;
+            color: #4A3B6B;
+            border-radius: 999px;
+            min-height: 40px;
+            padding: 0 18px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .15s, transform .15s
+        }
+
+        .pill:hover {
+            background: #F3EEFB;
+            transform: translateY(-2px)
+        }
+
+        .pill.on {
+            background: #6D3FC0;
+            border-color: #6D3FC0;
+            color: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <div
+        style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#F8F5FD;display:flex;flex-wrap:wrap;min-height:100vh">
+        <aside
+            style="flex:0 0 260px;background:#2B1650;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+            <div>
+                <a href="#" class="hs"
+                    style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;padding:0 6px;margin-bottom:32px"><svg
+                        width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+                        <ellipse cx="20" cy="4" rx="5" ry="3" fill="#84CC16"></ellipse>
+                        <circle cx="12" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="14" r="6" fill="#A78BDA"></circle>
+                        <circle cx="28" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="16" cy="23" r="6" fill="#A78BDA"></circle>
+                        <circle cx="24" cy="23" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="32" r="6" fill="#4C2A91"></circle>
+                    </svg>GRAPE.ID</a>
+                <nav class="nav" style="display:flex;flex-direction:column;gap:6px">
+                    <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>Pusat Pantauan</a>
+                    <a href="detail.html" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"></path>
+                            <path d="M10 20a2 2 0 0 0 4 0"></path>
+                        </svg>Peringatan</a>
+                    <a href="riwayat.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>Riwayat Insiden</a>
+                    <a href="kamera.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="6" width="13" height="12" rx="2"></rect>
+                            <path d="M16 10l5-3v10l-5-3"></path>
+                        </svg>Kamera</a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                        </svg>Pengaturan</a>
+                </nav>
+            </div>
+            <div style="background:#3A2268;border-radius:14px;padding:16px">
+                <strong style="font-size:14px">Tentang GRAPE.ID</strong>
+                <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#E6DCF8">Sistem pengawasan pintar berbasis
+                    AI dan edge computing. Mendeteksi indikasi kekerasan dari CCTV, lalu mengirim notifikasi dan
+                    cuplikan kejadian ke petugas untuk diverifikasi.</p>
+            </div>
+        </aside>
+        <main style="flex:1 1 640px;padding:32px;min-width:0">
+            <p style="margin:0 0 8px;font-size:14px;color:#4A3B6B"><a href="dashboard.html"
+                    style="color:#6D3FC0;font-weight:700">Pusat Pantauan</a> / Verifikasi</p>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:6px">
+                <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+                    <h1 class="hs" style="margin:0;font-size:32px">Verifikasi Peringatan</h1>
+                    <span id="detail-badge" class="chip" style="background:#FEE2E2;color:#991B1B">Baru</span>
+                </div>
+                <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+                    <select id="cam-picker" class="in" aria-label="Pilih kamera" style="width:auto;min-width:210px;height:44px;font-size:14px"></select>
+                    <button type="button" id="btn-detail-upload" class="btn gbtn-primary" style="min-height:44px">+ Upload Video / Link CCTV</button>
+                </div>
+            </div>
+            <p id="detail-subtitle" style="margin:0 0 24px;color:#4A3B6B">CCTV 03 · Simpang Tiga · baru saja</p>
+            <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
+                <section style="flex:1 1 520px;min-width:0">
+                    <div style="border-radius:16px;overflow:hidden;border:1px solid #E4DAF5;background:#140B26">
+                        <div id="detail-player" style="position:relative;height:400px;background:#33205C"></div>
+                        <div id="detail-ctrl-bar" style="background:#1F1235;padding:12px 18px;display:flex;align-items:center;gap:14px">
+                            <button type="button" id="btn-toggle-play" class="btn" aria-label="Putar atau jeda"
+                                style="min-height:42px;width:42px;padding:0;border-radius:50%;background:#6D3FC0;color:#fff;flex-shrink:0">
+                                <svg id="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M7 4l13 8-13 8z"></path>
+                                </svg>
+                            </button>
+                            <input id="video-scrub" type="range" min="0" max="100" value="0" aria-label="Posisi video"
+                                style="flex:1;accent-color:#F59E0B;cursor:pointer">
+                            <span id="video-time" style="color:#E6DCF8;font-size:13px;min-width:92px;text-align:right">00:00 / 00:00</span>
+                        </div>
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:12px 0 0">
+                        <span id="detail-source-info" style="font-size:13px;color:#4A3B6B">Sumber: Simulasi</span>
+                        <button type="button" id="btn-replace-current" class="btn gbtn-soft" style="min-height:38px;padding:0 14px;font-size:13px">Ganti video / link kamera ini</button>
+                    </div>
+                    <h2 class="hs" style="margin:24px 0 12px;font-size:20px">Kamera sekitar</h2>
+                    <div id="nearby-cams" style="display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"></div>
+                </section>
+                <section style="flex:1 1 320px;max-width:400px;min-width:0;display:flex;flex-direction:column;gap:16px">
+                    <div style="background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
+                        <h2 class="hs" style="margin:0 0 6px;font-size:20px">Rincian</h2>
+                        <div
+                            style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EEE7FA;font-size:14px">
+                            <span style="color:#4A3B6B">Kamera</span><strong id="info-cam" style="text-align:right">CCTV 03</strong>
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EEE7FA;font-size:14px">
+                            <span style="color:#4A3B6B">Lokasi</span><strong id="info-loc" style="text-align:right">Simpang Tiga</strong>
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EEE7FA;font-size:14px">
+                            <span style="color:#4A3B6B">Sumber media</span><strong id="info-src" style="text-align:right">Simulasi</strong>
+                        </div>
+                        <div
+                            style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EEE7FA;font-size:14px">
+                            <span style="color:#4A3B6B">Pola terdeteksi</span><strong id="info-pattern" style="text-align:right">Indikasi kekerasan fisik</strong>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;font-size:14px">
+                            <span style="color:#4A3B6B">Tingkat ancaman</span><span id="info-threat" class="chip"
+                                style="background:#FEE2E2;color:#991B1B">Tinggi</span>
+                        </div>
+                    </div>
+                    <div style="background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
+                        <h2 class="hs" style="margin:0 0 6px;font-size:20px">Checklist verifikasi</h2>
+                        <div style="display:flex;align-items:center;gap:12px;min-height:44px"><input type="checkbox"
+                                id="c1" style="width:20px;height:20px;accent-color:#6D3FC0"><label for="c1"
+                                style="font-size:15px">Terlihat kontak fisik agresif</label></div>
+                        <div style="display:flex;align-items:center;gap:12px;min-height:44px"><input type="checkbox"
+                                id="c2" style="width:20px;height:20px;accent-color:#6D3FC0"><label for="c2"
+                                style="font-size:15px">Melibatkan lebih dari satu orang</label></div>
+                        <div style="display:flex;align-items:center;gap:12px;min-height:44px"><input type="checkbox"
+                                id="c3" style="width:20px;height:20px;accent-color:#6D3FC0"><label for="c3"
+                                style="font-size:15px">Bukan latihan atau adegan</label></div>
+                    </div>
+                    <button type="button" id="btn-dispatch" class="btn" style="background:#F59E0B;color:#1F1235">Kirim petugas ke lokasi</button>
+                    <button type="button" id="btn-dismiss" class="btn" style="background:#F3EEFB;color:#4C2A91">Tandai bukan kekerasan</button>
+                </section>
+            </div>
+        </main>
+    </div>
+    <script src="assets/media-store.js"></script>
+    <script>
+        (function () {
+            var gm = window.GrapeMedia;
+            var playerEl = document.getElementById('detail-player');
+            var ctrlBar = document.getElementById('detail-ctrl-bar');
+            var playBtn = document.getElementById('btn-toggle-play');
+            var scrub = document.getElementById('video-scrub');
+            var timeEl = document.getElementById('video-time');
+            var picker = document.getElementById('cam-picker');
+            var nearbyEl = document.getElementById('nearby-cams');
+
+            var activeVideo = null;
+            var activeCam = null;
+
+            function fmt(sec) {
+                if (!isFinite(sec) || sec < 0) return '00:00';
+                var m = Math.floor(sec / 60);
+                var s = Math.floor(sec % 60);
+                return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            }
+
+            function getQueryCamId() {
+                try {
+                    return new URLSearchParams(window.location.search).get('cam');
+                } catch (e) {
+                    return null;
+                }
+            }
+
+            function bindVideo(video) {
+                activeVideo = video;
+                if (!video) {
+                    ctrlBar.style.display = 'none';
+                    return;
+                }
+                ctrlBar.style.display = 'flex';
+                video.addEventListener('loadedmetadata', function () {
+                    timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+                });
+                video.addEventListener('timeupdate', function () {
+                    if (video.duration && isFinite(video.duration)) {
+                        scrub.value = String((video.currentTime / video.duration) * 100);
+                    }
+                    timeEl.textContent = fmt(video.currentTime) + ' / ' + fmt(video.duration);
+                });
+                video.addEventListener('play', function () {
+                    playBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>';
+                });
+                video.addEventListener('pause', function () {
+                    playBtn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"></path></svg>';
+                });
+            }
+
+            playBtn.addEventListener('click', function () {
+                if (!activeVideo) return;
+                if (activeVideo.paused) activeVideo.play().catch(function () { });
+                else activeVideo.pause();
+            });
+            scrub.addEventListener('input', function () {
+                if (!activeVideo || !activeVideo.duration || !isFinite(activeVideo.duration)) return;
+                activeVideo.currentTime = (parseFloat(scrub.value) / 100) * activeVideo.duration;
+            });
+
+            function populatePicker(cameras, selectedId) {
+                picker.innerHTML = '';
+                cameras.forEach(function (c) {
+                    var opt = document.createElement('option');
+                    opt.value = c.id;
+                    var tag = c.sourceType && c.sourceType !== 'demo' ? ' [' + gm.getSourceMeta(c.sourceType).badge + ']' : '';
+                    opt.textContent = c.name + ' · ' + c.location + tag;
+                    if (c.id === selectedId) opt.selected = true;
+                    picker.appendChild(opt);
+                });
+            }
+
+            function renderNearby(cameras, currentId) {
+                nearbyEl.innerHTML = '';
+                cameras.filter(function (c) { return c.id !== currentId; }).slice(0, 3).forEach(function (c) {
+                    var a = document.createElement('a');
+                    a.href = 'detail.html?cam=' + encodeURIComponent(c.id);
+                    a.className = 'lift';
+                    a.style.cssText = 'display:block;border-radius:12px;overflow:hidden;background:' + (c.bg || '#2B1650') + ';height:96px;position:relative';
+                    a.innerHTML = '<span style="position:absolute;left:10px;bottom:8px;right:10px;color:#fff;font-size:13px;font-weight:700">' + gm.escapeHtml(c.name) + ' · ' + gm.escapeHtml(c.location) + '</span>';
+                    nearbyEl.appendChild(a);
+                });
+            }
+
+            function loadCamera(camId) {
+                var cameras = gm.getCameras();
+                var cam = cameras.find(function (c) { return c.id === camId; })
+                    || cameras.find(function (c) { return c.sourceType && c.sourceType !== 'demo'; })
+                    || cameras.find(function (c) { return c.id === 'cctv-03'; })
+                    || cameras[0];
+                if (!cam) return;
+
+                activeCam = cam;
+                activeVideo = null;
+                populatePicker(cameras, cam.id);
+                renderNearby(cameras, cam.id);
+
+                var meta = gm.getSourceMeta(cam.sourceType);
+                document.getElementById('detail-subtitle').textContent = cam.name + ' · ' + cam.location + ' · ' + meta.label;
+                document.getElementById('info-cam').textContent = cam.name;
+                document.getElementById('info-loc').textContent = cam.location;
+                document.getElementById('info-src').textContent = meta.label;
+                document.getElementById('detail-source-info').textContent = cam.sourceType === 'upload'
+                    ? 'File: ' + (cam.fileName || 'Upload lokal') + (cam.fileSize ? ' (' + gm.formatBytes(cam.fileSize) + ')' : '')
+                    : (cam.url ? 'Link: ' + cam.url : 'Mode simulasi bawaan GRAPE.ID');
+
+                var threatEl = document.getElementById('info-threat');
+                var patternEl = document.getElementById('info-pattern');
+                var badgeEl = document.getElementById('detail-badge');
+                if (cam.status === 'alert') {
+                    threatEl.textContent = 'Tinggi';
+                    threatEl.style.cssText = 'background:#FEE2E2;color:#991B1B';
+                    patternEl.textContent = 'Indikasi kekerasan fisik';
+                    badgeEl.textContent = 'Perlu verifikasi';
+                    badgeEl.style.cssText = 'background:#FEE2E2;color:#991B1B';
+                } else {
+                    threatEl.textContent = 'Normal';
+                    threatEl.style.cssText = 'background:#DCFCE7;color:#166534';
+                    patternEl.textContent = 'Belum ada anomali';
+                    badgeEl.textContent = 'Siap dipantau';
+                    badgeEl.style.cssText = 'background:#F3EEFB;color:#4C2A91';
+                }
+
+                var isHtml5Video = cam.sourceType === 'upload' || cam.sourceType === 'video' || cam.sourceType === 'hls';
+                ctrlBar.style.display = isHtml5Video ? 'flex' : 'none';
+                scrub.value = '0';
+                timeEl.textContent = '00:00 / 00:00';
+
+                gm.mountMedia(playerEl, cam, {
+                    controls: true,
+                    muted: false,
+                    autoplay: true,
+                    contain: true,
+                    onVideoReady: bindVideo
+                });
+            }
+
+            picker.addEventListener('change', function () {
+                var nextId = picker.value;
+                try {
+                    window.history.replaceState(null, '', 'detail.html?cam=' + encodeURIComponent(nextId));
+                } catch (e) { }
+                loadCamera(nextId);
+            });
+
+            document.getElementById('btn-detail-upload').addEventListener('click', function () {
+                gm.openCameraModal({
+                    onSaved: function (savedCam) {
+                        loadCamera(savedCam.id);
+                    }
+                });
+            });
+
+            document.getElementById('btn-replace-current').addEventListener('click', function () {
+                if (!activeCam) return;
+                gm.openCameraModal({
+                    camera: activeCam,
+                    onSaved: function (savedCam) {
+                        loadCamera(savedCam.id);
+                    }
+                });
+            });
+
+            document.getElementById('btn-dispatch').addEventListener('click', function () {
+                if (!activeCam) return;
+                gm.recordVerification(activeCam, 'Terverifikasi');
+                var badgeEl = document.getElementById('detail-badge');
+                badgeEl.textContent = 'Terverifikasi · Petugas dikirim';
+                badgeEl.style.cssText = 'background:#DCFCE7;color:#166534';
+                gm.showToast('Petugas dikirim ke ' + activeCam.location + ' & dicatat di Riwayat Insiden.', 'ok');
+            });
+
+            document.getElementById('btn-dismiss').addEventListener('click', function () {
+                if (!activeCam) return;
+                gm.recordVerification(activeCam, 'Bukan kekerasan');
+                var badgeEl = document.getElementById('detail-badge');
+                badgeEl.textContent = 'Bukan kekerasan';
+                badgeEl.style.cssText = 'background:#E5E7EB;color:#374151';
+                gm.showToast('Ditandai bukan kekerasan & dicatat di Riwayat Insiden.', '');
+            });
+
+            loadCamera(getQueryCamId());
+        })();
+    </script>
+</body>
+
+</html>

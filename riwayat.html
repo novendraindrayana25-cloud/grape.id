@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Riwayat Insiden</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="assets/media-ui.css">
+    <style>
+        body {
+            margin: 0
+        }
+
+        html,
+        body {
+            min-height: 100%
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none
+        }
+
+        .hs {
+            font-family: 'Source Serif 4', Georgia, serif
+        }
+
+        .lift {
+            transition: transform .2s ease, box-shadow .2s ease
+        }
+
+        .lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 30px rgba(43, 22, 80, .16)
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            padding: 0 22px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 15px;
+            border: 0;
+            cursor: pointer;
+            font-family: inherit;
+            transition: transform .15s, filter .15s
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            filter: brightness(1.1)
+        }
+
+        .chip {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 999px
+        }
+
+        .nav a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 10px;
+            color: #E6DCF8;
+            transition: background .15s, transform .15s
+        }
+
+        .nav a:hover {
+            background: #3A2268;
+            transform: translateX(4px)
+        }
+
+        .nav a.on {
+            background: #6D3FC0;
+            color: #fff
+        }
+
+        .cam {
+            position: relative;
+            height: 170px;
+            border-radius: 14px;
+            overflow: hidden;
+            transition: transform .2s, box-shadow .2s
+        }
+
+        .cam:hover {
+            transform: scale(1.03);
+            box-shadow: 0 12px 28px rgba(31, 18, 53, .35);
+            z-index: 2
+        }
+
+        .cam .ctl {
+            opacity: 0;
+            transition: opacity .2s
+        }
+
+        .cam:hover .ctl {
+            opacity: 1
+        }
+
+        .in {
+            width: 100%;
+            height: 48px;
+            border: 1.5px solid #CFC0EE;
+            border-radius: 10px;
+            padding: 0 14px;
+            font-size: 16px;
+            font-family: inherit;
+            color: #1F1235;
+            background: #fff
+        }
+
+        .in:focus {
+            outline: 3px solid #A78BDA;
+            border-color: #6D3FC0
+        }
+
+        .t {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            overflow: clip;
+            background: #fff;
+            border: 1px solid #E4DAF5;
+            border-radius: 14px
+        }
+
+        .t th,
+        .t td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #EEE7FA;
+            font-size: 14px;
+            color: #1F1235
+        }
+
+        .t thead th {
+            background: #F3EEFB;
+            color: #4A3B6B;
+            font-size: 13px
+        }
+
+        .t tbody tr:last-child td,
+        .t tbody tr:last-child th {
+            border-bottom: 0
+        }
+
+        .t tbody tr:hover td,
+        .t tbody tr:hover th {
+            background: #F7F3FD
+        }
+
+        .pill {
+            border: 1.5px solid #CFC0EE;
+            background: #fff;
+            color: #4A3B6B;
+            border-radius: 999px;
+            min-height: 40px;
+            padding: 0 18px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: background .15s, transform .15s
+        }
+
+        .pill:hover {
+            background: #F3EEFB;
+            transform: translateY(-2px)
+        }
+
+        .pill.on {
+            background: #6D3FC0;
+            border-color: #6D3FC0;
+            color: #fff
+        }
+    </style>
+</head>
+
+<body>
+    <div
+        style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#F8F5FD;display:flex;flex-wrap:wrap;min-height:100vh">
+        <aside
+            style="flex:0 0 260px;background:#2B1650;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+            <div>
+                <a href="#" class="hs"
+                    style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;padding:0 6px;margin-bottom:32px"><svg
+                        width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+                        <ellipse cx="20" cy="4" rx="5" ry="3" fill="#84CC16"></ellipse>
+                        <circle cx="12" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="14" r="6" fill="#A78BDA"></circle>
+                        <circle cx="28" cy="14" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="16" cy="23" r="6" fill="#A78BDA"></circle>
+                        <circle cx="24" cy="23" r="6" fill="#6D3FC0"></circle>
+                        <circle cx="20" cy="32" r="6" fill="#4C2A91"></circle>
+                    </svg>GRAPE.ID</a>
+                <nav class="nav" style="display:flex;flex-direction:column;gap:6px">
+                    <a href="dashboard.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                            <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                            <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                        </svg>Pusat Pantauan</a>
+                    <a href="detail.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7"></path>
+                            <path d="M10 20a2 2 0 0 0 4 0"></path>
+                        </svg>Peringatan</a>
+                    <a href="riwayat.html" class="on"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2"></path>
+                        </svg>Riwayat Insiden</a>
+                    <a href="kamera.html"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="6" width="13" height="12" rx="2"></rect>
+                            <path d="M16 10l5-3v10l-5-3"></path>
+                        </svg>Kamera</a>
+                    <a href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"></path>
+                        </svg>Pengaturan</a>
+                </nav>
+            </div>
+            <div style="background:#3A2268;border-radius:14px;padding:16px">
+                <strong style="font-size:14px">Tentang GRAPE.ID</strong>
+                <p style="margin:8px 0 0;font-size:13px;line-height:1.6;color:#E6DCF8">Sistem pengawasan pintar berbasis
+                    AI dan edge computing. Mendeteksi indikasi kekerasan dari CCTV, lalu mengirim notifikasi dan
+                    cuplikan kejadian ke petugas untuk diverifikasi.</p>
+            </div>
+        </aside>
+        <main style="flex:1 1 640px;padding:32px;min-width:0">
+            <div style="margin-bottom:24px">
+                <h1 class="hs" style="margin:0;font-size:32px">Riwayat Insiden</h1>
+                <p style="margin:4px 0 0;color:#4A3B6B">Semua peringatan dan hasil verifikasinya</p>
+            </div>
+            <div id="riwayat-pills" style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+                <button type="button" class="pill on" data-status="all">Semua</button>
+                <button type="button" class="pill" data-status="Terverifikasi">Terverifikasi</button>
+                <button type="button" class="pill" data-status="Bukan kekerasan">Bukan kekerasan</button>
+                <button type="button" class="pill" data-status="Menunggu">Menunggu</button>
+            </div>
+            <div style="overflow-x:auto">
+                <table class="t" style="min-width:760px">
+                    <thead>
+                        <tr>
+                            <th scope="col" style="width:12%">ID</th>
+                            <th scope="col" style="width:20%">Waktu</th>
+                            <th scope="col" style="width:14%">Kamera</th>
+                            <th scope="col" style="width:20%">Lokasi</th>
+                            <th scope="col" style="width:12%">Ancaman</th>
+                            <th scope="col" style="width:14%">Status</th>
+                            <th scope="col" style="width:8%">Video</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riwayat-body"></tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="assets/media-store.js"></script>
+    <script>
+        (function () {
+            var gm = window.GrapeMedia;
+            var bodyEl = document.getElementById('riwayat-body');
+            var activeStatus = 'all';
+
+            function render() {
+                var list = gm.getIncidents().filter(function (i) {
+                    return activeStatus === 'all' || i.status === activeStatus;
+                });
+                bodyEl.innerHTML = '';
+                if (list.length === 0) {
+                    bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#4A3B6B;padding:24px">Belum ada insiden dengan status ini.</td></tr>';
+                    return;
+                }
+                list.forEach(function (item) {
+                    var threatStyle = item.threat === 'Tinggi'
+                        ? 'background:#FEE2E2;color:#991B1B'
+                        : 'background:#FEF3C7;color:#92400E';
+                    var statusStyle = item.status === 'Terverifikasi'
+                        ? 'background:#DCFCE7;color:#166534'
+                        : (item.status === 'Menunggu'
+                            ? 'background:#FEF3C7;color:#92400E'
+                            : 'background:#E5E7EB;color:#374151');
+                    var tr = document.createElement('tr');
+                    tr.innerHTML =
+                        '<th scope="row" style="font-weight:700">' + gm.escapeHtml(item.id) + '</th>' +
+                        '<td>' + gm.escapeHtml(item.time) + '</td>' +
+                        '<td>' + gm.escapeHtml(item.camera) + '</td>' +
+                        '<td>' + gm.escapeHtml(item.location) + '</td>' +
+                        '<td><span class="chip" style="' + threatStyle + '">' + gm.escapeHtml(item.threat) + '</span></td>' +
+                        '<td><span class="chip" style="' + statusStyle + '">' + gm.escapeHtml(item.status) + '</span></td>' +
+                        '<td><a href="detail.html?cam=' + encodeURIComponent(item.camId || 'cctv-03') + '" style="color:#6D3FC0;font-weight:700">Lihat</a></td>';
+                    bodyEl.appendChild(tr);
+                });
+            }
+
+            document.querySelectorAll('#riwayat-pills .pill').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    document.querySelectorAll('#riwayat-pills .pill').forEach(function (p) { p.classList.remove('on'); });
+                    btn.classList.add('on');
+                    activeStatus = btn.dataset.status;
+                    render();
+                });
+            });
+
+            render();
+        })();
+    </script>
+</body>
+
+</html>
