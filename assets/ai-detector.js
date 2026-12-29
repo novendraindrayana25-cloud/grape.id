@@ -227,12 +227,12 @@
             });
         });
 
-        // Typical calm walking/waving < 0.7; fast swing/shove/punch often > 1.3..2.5
-        var score = Math.min(1, Math.max(0, (maxSpeed - 0.55) / 1.8));
+        // Typical calm walking/waving < 0.5; rapid swing/shove/punch often > 1.0..2.2
+        var score = Math.min(1, Math.max(0, (maxSpeed - 0.35) / 1.4));
         return {
             motionScore: score,
             nextPoints: nextPoints,
-            activeBurst: maxSpeed > 1.25
+            activeBurst: maxSpeed > 0.95
         };
     }
 
@@ -366,7 +366,12 @@
             if (!running) return;
             rafId = window.requestAnimationFrame(tick);
 
-            if (busy || !video || video.readyState < 2 || video.videoWidth === 0) return;
+            if (busy || !video || video.readyState < 2 || video.videoWidth === 0 || video.videoHeight === 0) return;
+            // TensorFlow.js / MoveNet need explicit video width/height attributes matching stream dimensions
+            if (video.width !== video.videoWidth || video.height !== video.videoHeight) {
+                video.width = video.videoWidth;
+                video.height = video.videoHeight;
+            }
             // Throttle inference (~10-12 FPS max to keep browser smooth)
             if (now - lastInferTs < 95) return;
 
@@ -374,9 +379,12 @@
             lastInferTs = now;
             busy = true;
 
-            var objPromise = cocoModel.detect(video, 12, 0.35);
+            var objPromise = cocoModel.detect(video, 15, 0.3);
             var posePromise = poseDetector
-                ? poseDetector.estimatePoses(video, { flipHorizontal: false }).catch(function () { return []; })
+                ? poseDetector.estimatePoses(video, { flipHorizontal: false }).catch(function (err) {
+                    console.warn('Pose error:', err);
+                    return [];
+                })
                 : Promise.resolve([]);
 
             Promise.all([objPromise, posePromise])
@@ -396,9 +404,9 @@
                     prevPosePoints = motion.nextPoints;
 
                     var sensitivity = getSensitivity();
-                    var rawScore = (prox.proximityScore * 45) + (motion.motionScore * 45);
+                    var rawScore = (prox.proximityScore * 45) + (motion.motionScore * 60);
                     if (persons.length >= 2 && motion.activeBurst) rawScore += 25;
-                    if (riskObjs.length > 0) rawScore += 65;
+                    if (riskObjs.length > 0) rawScore += 70;
                     rawScore = Math.min(100, Math.max(0, rawScore * sensitivity));
 
                     smoothRisk = (smoothRisk * 0.65) + (rawScore * 0.35);
@@ -421,6 +429,7 @@
                     onUpdate({
                         fps: currentFps,
                         personCount: persons.length,
+                        poseCount: poses.length,
                         closePairs: prox.closePairs,
                         motionPercent: Math.round(motion.motionScore * 100),
                         riskObjects: riskObjs.map(function (o) { return RISK_OBJECTS[o.class] || o.class; }),
@@ -445,6 +454,7 @@
                         onError('Browser memblokir pembacaan piksel dari link video eksternal (CORS). Gunakan file Upload Video (.mp4/.webm) atau Webcam untuk Deteksi AI.');
                     } else {
                         console.warn('AI frame error:', err);
+                        onStatus('Kendala frame AI: ' + msg);
                     }
                 })
                 .finally(function () {
