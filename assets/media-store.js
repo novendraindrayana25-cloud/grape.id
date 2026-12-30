@@ -38,11 +38,11 @@
         {
             id: 'cctv-04',
             name: 'CCTV 04',
-            location: 'Taman Kota',
+            location: 'Plaza Malioboro · Jogja',
             bg: '#281A47',
             status: 'normal',
-            sourceType: 'demo',
-            url: '',
+            sourceType: 'youtube',
+            url: 'https://www.youtube.com/live/30dXMUUDaHc',
             fileName: '',
             fileSize: 0,
             isDefault: true,
@@ -51,11 +51,11 @@
         {
             id: 'cctv-06',
             name: 'CCTV 06',
-            location: 'Terminal',
+            location: 'Simpang Tanjung Raya · Pontianak',
             bg: '#2F1D55',
             status: 'normal',
-            sourceType: 'demo',
-            url: '',
+            sourceType: 'youtube',
+            url: 'https://www.youtube.com/live/yx_v8tBjTkM',
             fileName: '',
             fileSize: 0,
             isDefault: true,
@@ -92,10 +92,10 @@
     var DEFAULT_INCIDENTS = [
         { id: 'INS-001', camId: 'cctv-03', time: '13 Des 2026, 09.12', camera: 'CCTV 03', location: 'Simpang Tiga', threat: 'Tinggi', status: 'Menunggu' },
         { id: 'INS-002', camId: 'cctv-07', time: '13 Des 2026, 08.40', camera: 'CCTV 07', location: 'Pasar', threat: 'Tinggi', status: 'Terverifikasi' },
-        { id: 'INS-003', camId: 'cctv-06', time: '13 Des 2026, 07.55', camera: 'CCTV 06', location: 'Terminal', threat: 'Sedang', status: 'Bukan kekerasan' },
+        { id: 'INS-003', camId: 'cctv-06', time: '13 Des 2026, 07.55', camera: 'CCTV 06', location: 'Simpang Tanjung Raya · Pontianak', threat: 'Sedang', status: 'Bukan kekerasan' },
         { id: 'INS-004', camId: 'cctv-01', time: '12 Des 2026, 21.30', camera: 'CCTV 01', location: 'Stasiun Tugu · Jogja', threat: 'Tinggi', status: 'Terverifikasi' },
         { id: 'INS-005', camId: 'cctv-09', time: '12 Des 2026, 18.05', camera: 'CCTV 09', location: 'Parkir Timur', threat: 'Sedang', status: 'Bukan kekerasan' },
-        { id: 'INS-006', camId: 'cctv-04', time: '11 Des 2026, 22.18', camera: 'CCTV 04', location: 'Taman Kota', threat: 'Tinggi', status: 'Terverifikasi' }
+        { id: 'INS-006', camId: 'cctv-04', time: '11 Des 2026, 22.18', camera: 'CCTV 04', location: 'Plaza Malioboro · Jogja', threat: 'Tinggi', status: 'Terverifikasi' }
     ];
 
     var memoryBlobs = new Map();
@@ -209,9 +209,13 @@
             if (!Array.isArray(parsed) || parsed.length === 0) {
                 return DEFAULT_CAMERAS.map(function (c) { return Object.assign({}, c); });
             }
+            var defaultById = {};
+            DEFAULT_CAMERAS.forEach(function (dc) {
+                if (dc.sourceType && dc.sourceType !== 'demo') defaultById[dc.id] = dc;
+            });
             return parsed.map(function (c) {
-                if (c && c.id === 'cctv-01' && c.sourceType === 'demo') {
-                    return Object.assign({}, DEFAULT_CAMERAS[0]);
+                if (c && c.sourceType === 'demo' && defaultById[c.id]) {
+                    return Object.assign({}, defaultById[c.id]);
                 }
                 return c;
             });
