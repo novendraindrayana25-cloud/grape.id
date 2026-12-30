@@ -3,12 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Manajemen Kamera</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/media-ui.css">
+    <link rel="stylesheet" href="assets/mobile.css">
     <style>
         body {
             margin: 0
@@ -180,10 +181,8 @@
 </head>
 
 <body>
-    <div
-        style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#F8F5FD;display:flex;flex-wrap:wrap;min-height:100vh">
-        <aside
-            style="flex:0 0 260px;background:#2B1650;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+    <div class="app-shell">
+        <aside class="app-sidebar">
             <div>
                 <a href="index.html" class="hs"
                     style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;padding:0 6px;margin-bottom:32px"><svg
@@ -237,14 +236,13 @@
                     cuplikan kejadian ke petugas untuk diverifikasi.</p>
             </div>
         </aside>
-        <main style="flex:1 1 640px;padding:32px;min-width:0">
-            <div
-                style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:24px">
+        <main class="app-main">
+            <div class="page-head">
                 <div>
                     <h1 class="hs" style="margin:0;font-size:32px">Manajemen Kamera</h1>
                     <p style="margin:4px 0 0;color:#4A3B6B">Upload video rekaman lokal atau kelola link CCTV yang terhubung ke Pusat Pantauan</p>
                 </div>
-                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div class="page-head-actions">
                     <button type="button" id="btn-upload-video" class="btn gbtn-primary">+ Upload Video</button>
                     <button type="button" id="btn-add-link" class="btn gbtn-purple">+ Tambah Link CCTV</button>
                     <button type="button" id="btn-reset-demo" class="btn gbtn-soft">Reset Demo</button>
@@ -264,8 +262,8 @@
                 </div>
             </div>
 
-            <div style="overflow-x:auto">
-                <table class="t" style="min-width:820px">
+            <div class="table-scroll-wrap">
+                <table class="t responsive-cards" style="min-width:820px">
                     <thead>
                         <tr>
                             <th scope="col" style="width:18%">Kamera</th>
@@ -283,6 +281,7 @@
     </div>
 
     <script src="assets/media-store.js"></script>
+    <script src="assets/mobile-nav.js"></script>
     <script>
         (function () {
             var gm = window.GrapeMedia;
@@ -304,11 +303,11 @@
                     var tr = document.createElement('tr');
                     tr.innerHTML =
                         '<th scope="row" style="font-weight:700">' + gm.escapeHtml(cam.name) + '</th>' +
-                        '<td>' + gm.escapeHtml(cam.location) + '</td>' +
-                        '<td><span class="gchip-type ' + gm.escapeHtml(meta.cls) + '">' + gm.escapeHtml(meta.label) + '</span></td>' +
-                        '<td><span class="src-text" title="' + gm.escapeHtml(srcLabel) + '">' + gm.escapeHtml(srcLabel) + '</span></td>' +
-                        '<td>' + statusChip + '</td>' +
-                        '<td><div class="row-actions">' +
+                        '<td data-label="Lokasi">' + gm.escapeHtml(cam.location) + '</td>' +
+                        '<td data-label="Jenis Sumber"><span class="gchip-type ' + gm.escapeHtml(meta.cls) + '">' + gm.escapeHtml(meta.label) + '</span></td>' +
+                        '<td data-label="File / Link"><span class="src-text" title="' + gm.escapeHtml(srcLabel) + '">' + gm.escapeHtml(srcLabel) + '</span></td>' +
+                        '<td data-label="Status">' + statusChip + '</td>' +
+                        '<td data-label="Aksi"><div class="row-actions">' +
                             '<button type="button" class="sm-btn gbtn-purple" data-act="play">Putar</button>' +
                             '<a class="sm-btn gbtn-soft" href="detail.html?cam=' + encodeURIComponent(cam.id) + '">Verifikasi</a>' +
                             '<button type="button" class="sm-btn gbtn-soft" data-act="edit">Edit</button>' +

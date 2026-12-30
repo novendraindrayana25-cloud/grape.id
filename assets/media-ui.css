@@ -650,3 +650,142 @@
     background: #DC2626;
     color: #fff;
 }
+
+/* Touch & Mobile Optimizations */
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+    .cam:hover {
+        transform: none;
+    }
+
+    .cam-actions-hover {
+        opacity: 1 !important;
+    }
+
+    .cam-mini-btn {
+        min-height: 34px;
+        padding: 0 11px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 640px) {
+    .gmodal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .gmodal,
+    .gmodal.is-wide {
+        max-width: 100%;
+        max-height: 92dvh;
+        border-radius: 20px 20px 0 0;
+        padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+        gap: 14px;
+    }
+
+    .gmodal-head h2 {
+        font-size: 20px;
+    }
+
+    .gmodal-head p {
+        font-size: 13px;
+    }
+
+    .gmodal-tabs {
+        gap: 6px;
+    }
+
+    .gmodal-tab {
+        font-size: 13px;
+        min-height: 42px;
+    }
+
+    .gdrop {
+        padding: 20px 14px;
+    }
+
+    .ggrid-2 {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .gpreview-box {
+        height: 180px;
+    }
+
+    .gmodal-preview-large {
+        height: auto;
+        aspect-ratio: 16 / 9;
+        min-height: 200px;
+        max-height: 50dvh;
+    }
+
+    .gmodal-foot {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 8px;
+    }
+
+    .gmodal-foot > div {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .gmodal-foot .btn {
+        width: 100%;
+    }
+
+    .gtoast {
+        left: 14px;
+        right: 14px;
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+        justify-content: center;
+        text-align: center;
+        font-size: 13px;
+        padding: 11px 14px;
+    }
+
+    .ai-panel {
+        padding: 14px;
+        gap: 12px;
+    }
+
+    .ai-actions {
+        width: 100%;
+    }
+
+    .ai-actions .btn {
+        flex: 1 1 auto;
+        min-height: 44px;
+    }
+
+    .ai-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .ai-metric {
+        padding: 9px 10px;
+    }
+
+    .ai-metric-val {
+        font-size: 20px;
+    }
+
+    .ai-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .ai-options label[for="ai-sens"] {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .ai-options #ai-sens {
+        flex: 1;
+        max-width: 180px;
+    }
+}

@@ -3,12 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Pusat Pantauan</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/media-ui.css">
+    <link rel="stylesheet" href="assets/mobile.css">
     <style>
         body {
             margin: 0
@@ -307,10 +308,8 @@
 </head>
 
 <body>
-    <div
-        style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#F8F5FD;display:flex;flex-wrap:wrap;min-height:100vh">
-        <aside
-            style="flex:0 0 260px;background:#2B1650;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+    <div class="app-shell">
+        <aside class="app-sidebar">
             <div>
                 <a href="#" class="hs"
                     style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;padding:0 6px;margin-bottom:32px"><svg
@@ -363,51 +362,50 @@
                     cuplikan kejadian ke petugas untuk diverifikasi.</p>
             </div>
         </aside>
-        <main style="flex:1 1 640px;padding:32px;min-width:0">
-            <div
-                style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+        <main class="app-main">
+            <div class="page-head">
                 <div>
                     <h1 class="hs" style="margin:0;font-size:32px">Pusat Pantauan</h1>
                     <p id="dash-subtitle" style="margin:4px 0 0;color:#4A3B6B;font-size:15px">Unggah video atau tambahkan link CCTV untuk mulai memantau</p>
                 </div>
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+                <div class="page-head-actions">
                     <input id="cam-search" class="in"
                         aria-label="Cari kamera atau lokasi" placeholder="Cari kamera atau lokasi" style="width:220px">
                     <button type="button" id="btn-add-media" class="btn gbtn-primary" style="min-height:48px">+ Upload Video / Link CCTV</button>
-                    <div style="display:flex;align-items:center;gap:10px"><span
+                    <div class="operator-chip" style="display:flex;align-items:center;gap:10px"><span
                             style="width:42px;height:42px;border-radius:50%;background:#6D3FC0;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center">OP</span><span
                             style="font-size:14px;line-height:1.3"><strong>Operator</strong><br>Command Center</span>
                     </div>
                 </div>
             </div>
-            <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+            <div class="kpi-grid">
                 <div class="lift"
-                    style="flex:1 1 200px;background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
+                    style="background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
                     <div style="font-size:14px;color:#4A3B6B">Kamera aktif</div>
                     <div id="kpi-total" class="hs" style="font-size:38px;font-weight:700;margin:6px 0 2px;color:#1F1235">6</div>
                     <div id="kpi-total-sub" style="font-size:13px;color:#4A3B6B">Semua terhubung</div>
                 </div>
                 <div class="lift"
-                    style="flex:1 1 200px;background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
+                    style="background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
                     <div style="font-size:14px;color:#4A3B6B">Peringatan hari ini</div>
                     <div id="kpi-alerts" class="hs" style="font-size:38px;font-weight:700;margin:6px 0 2px;color:#6D3FC0">5</div>
                     <div style="font-size:13px;color:#4A3B6B">Dari deteksi edge AI</div>
                 </div>
                 <div class="lift"
-                    style="flex:1 1 200px;background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
+                    style="background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
                     <div style="font-size:14px;color:#4A3B6B">Menunggu verifikasi</div>
                     <div id="kpi-pending" class="hs" style="font-size:38px;font-weight:700;margin:6px 0 2px;color:#B45309">1</div>
                     <div style="font-size:13px;color:#4A3B6B">Perlu tindakan segera</div>
                 </div>
                 <div class="lift"
-                    style="flex:1 1 200px;background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
+                    style="background:#fff;border:1px solid #E4DAF5;border-radius:16px;padding:20px">
                     <div style="font-size:14px;color:#4A3B6B">Sudah ditangani</div>
                     <div id="kpi-done" class="hs" style="font-size:38px;font-weight:700;margin:6px 0 2px;color:#166534">5</div>
                     <div style="font-size:13px;color:#4A3B6B">Diverifikasi petugas</div>
                 </div>
             </div>
-            <div style="display:flex;gap:24px;flex-wrap:wrap;align-items:flex-start">
-                <section style="flex:1 1 560px;min-width:0">
+            <div class="dash-split">
+                <section class="dash-col-main">
                     <div
                         style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
                         <h2 class="hs" style="margin:0;font-size:22px">Kamera Langsung</h2>
@@ -424,7 +422,7 @@
                         <button type="button" class="btn gbtn-purple" id="btn-empty-add">+ Upload Video / Link CCTV</button>
                     </div>
                 </section>
-                <section style="flex:1 1 320px;max-width:420px;min-width:0">
+                <section class="dash-col-side">
                     <h2 class="hs" style="margin:0 0 14px;font-size:22px">Peringatan Terbaru</h2>
                     <div id="alert-list" style="display:flex;flex-direction:column;gap:12px"></div>
                     <a href="riwayat.html" class="btn"
@@ -436,6 +434,7 @@
         </main>
     </div>
     <script src="assets/media-store.js"></script>
+    <script src="assets/mobile-nav.js"></script>
     <script>
         (function () {
             var gm = window.GrapeMedia;

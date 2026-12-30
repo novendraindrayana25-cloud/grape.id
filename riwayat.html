@@ -3,12 +3,13 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <title>Riwayat Insiden</title>
     <link
         href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&amp;family=Source+Serif+4:wght@600;700&amp;display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/media-ui.css">
+    <link rel="stylesheet" href="assets/mobile.css">
     <style>
         body {
             margin: 0
@@ -192,10 +193,8 @@
 </head>
 
 <body>
-    <div
-        style="font-family:Lato,Arial,sans-serif;color:#1F1235;background:#F8F5FD;display:flex;flex-wrap:wrap;min-height:100vh">
-        <aside
-            style="flex:0 0 260px;background:#2B1650;color:#fff;padding:24px 18px;display:flex;flex-direction:column;justify-content:space-between;gap:32px">
+    <div class="app-shell">
+        <aside class="app-sidebar">
             <div>
                 <a href="#" class="hs"
                     style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:24px;padding:0 6px;margin-bottom:32px"><svg
@@ -248,7 +247,7 @@
                     cuplikan kejadian ke petugas untuk diverifikasi.</p>
             </div>
         </aside>
-        <main style="flex:1 1 640px;padding:32px;min-width:0">
+        <main class="app-main">
             <div style="margin-bottom:24px">
                 <h1 class="hs" style="margin:0;font-size:32px">Riwayat Insiden</h1>
                 <p style="margin:4px 0 0;color:#4A3B6B">Semua peringatan dan hasil verifikasinya</p>
@@ -259,8 +258,8 @@
                 <button type="button" class="pill" data-status="Bukan kekerasan">Bukan kekerasan</button>
                 <button type="button" class="pill" data-status="Menunggu">Menunggu</button>
             </div>
-            <div style="overflow-x:auto">
-                <table class="t" style="min-width:760px">
+            <div class="table-scroll-wrap">
+                <table class="t responsive-cards" style="min-width:760px">
                     <thead>
                         <tr>
                             <th scope="col" style="width:12%">ID</th>
@@ -278,6 +277,7 @@
         </main>
     </div>
     <script src="assets/media-store.js"></script>
+    <script src="assets/mobile-nav.js"></script>
     <script>
         (function () {
             var gm = window.GrapeMedia;
@@ -290,7 +290,7 @@
                 });
                 bodyEl.innerHTML = '';
                 if (list.length === 0) {
-                    bodyEl.innerHTML = '<tr><td colspan="7" style="text-align:center;color:#4A3B6B;padding:24px">Belum ada insiden dengan status ini.</td></tr>';
+                    bodyEl.innerHTML = '<tr><td colspan="7" class="is-empty-row" style="text-align:center;color:#4A3B6B;padding:24px">Belum ada insiden dengan status ini.</td></tr>';
                     return;
                 }
                 list.forEach(function (item) {
@@ -305,12 +305,12 @@
                     var tr = document.createElement('tr');
                     tr.innerHTML =
                         '<th scope="row" style="font-weight:700">' + gm.escapeHtml(item.id) + '</th>' +
-                        '<td>' + gm.escapeHtml(item.time) + '</td>' +
-                        '<td>' + gm.escapeHtml(item.camera) + '</td>' +
-                        '<td>' + gm.escapeHtml(item.location) + '</td>' +
-                        '<td><span class="chip" style="' + threatStyle + '">' + gm.escapeHtml(item.threat) + '</span></td>' +
-                        '<td><span class="chip" style="' + statusStyle + '">' + gm.escapeHtml(item.status) + '</span></td>' +
-                        '<td><a href="detail.html?cam=' + encodeURIComponent(item.camId || 'cctv-03') + '" style="color:#6D3FC0;font-weight:700">Lihat</a></td>';
+                        '<td data-label="Waktu">' + gm.escapeHtml(item.time) + '</td>' +
+                        '<td data-label="Kamera">' + gm.escapeHtml(item.camera) + '</td>' +
+                        '<td data-label="Lokasi">' + gm.escapeHtml(item.location) + '</td>' +
+                        '<td data-label="Ancaman"><span class="chip" style="' + threatStyle + '">' + gm.escapeHtml(item.threat) + '</span></td>' +
+                        '<td data-label="Status"><span class="chip" style="' + statusStyle + '">' + gm.escapeHtml(item.status) + '</span></td>' +
+                        '<td data-label="Video"><a class="btn-inline-link" href="detail.html?cam=' + encodeURIComponent(item.camId || 'cctv-03') + '" style="color:#6D3FC0;font-weight:700">Lihat</a></td>';
                     bodyEl.appendChild(tr);
                 });
             }
